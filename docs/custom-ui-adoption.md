@@ -32,6 +32,11 @@ This branch adopts the first, theme-only layer of the Prodicei visual customizat
     - `get_categories`
   - These fallbacks avoid requiring the full Prodicei database model layer during theme-only adoption.
 
+- `lms/envs/common.py` and `cms/envs/common.py`
+  - Enabled comprehensive theming by default.
+  - Added the repository `themes/` directory to `COMPREHENSIVE_THEME_DIRS`.
+  - Set `DEFAULT_SITE_THEME` to `comprehensive`.
+
 ## Not Adopted Yet
 
 - `lms/templates/dashboard-*` custom dashboards.
@@ -48,7 +53,6 @@ Dashboard, payment, partner administration, notification, and category features 
 
 ## Known Follow-up
 
-- Configure Open edX comprehensive theming to use the `comprehensive` theme.
 - Rebuild LMS/CMS assets after enabling the theme.
 - If category navigation must show real categories, adopt the CourseTag and UniversityPartner data model in a later backend phase.
 - If authenticated notification dropdowns are required, adopt the custom notification model and permissions in a later backend phase.

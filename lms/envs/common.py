@@ -3803,16 +3803,18 @@ PROGRAM_CERTIFICATES_ROUTING_KEY = 'edx.lms.core.default'
 SITE_ID = 1
 
 # dir containing all themes
-COMPREHENSIVE_THEME_DIRS = []
+COMPREHENSIVE_THEME_DIRS = [
+    REPO_ROOT / "themes",
+]
 
 # Theme directory locale paths
 COMPREHENSIVE_THEME_LOCALE_PATHS = []
 
 # Theme to use when no site or site theme is defined,
 # set to None if you want to use openedx theme
-DEFAULT_SITE_THEME = None
+DEFAULT_SITE_THEME = "comprehensive"
 
-ENABLE_COMPREHENSIVE_THEMING = False
+ENABLE_COMPREHENSIVE_THEMING = True
 
 # API access management
 API_ACCESS_MANAGER_EMAIL = 'api-access@example.com'
