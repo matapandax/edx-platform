@@ -1,0 +1,22 @@
+<div class="container mx-auto">
+    <h5>Explore ICE Institute (${len(courses)} Courses)</h5>
+    <div class="row">
+        % for category in sorted(categories, key=lambda c: c.courseoverview_set.count(), reverse=True)[:8]:
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <a href="courses/${category.tag}" style="color: black; text-decoration: none;">
+                        <div class="flex align-items-center">
+                            <img src="${f'/media/{category.image}' if category.image else 'https://icei.ac.id/asset-v1:UNJx+1410600004-00103762201016+2021.2+type@asset+block@ICE-i_cover_di_Sistem_ICEI__1_.jpg'}" width="92px" height="92px">
+                            <div class="flex flex-column ml-3">
+                                <h6>${category.tag}</h6>
+                                <p style="font-weight: 400">${category.courseoverview_set.count()} Courses</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        % endfor
+    </div>
+</div>

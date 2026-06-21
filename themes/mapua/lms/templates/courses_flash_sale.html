@@ -1,0 +1,130 @@
+<%
+    import math
+%>
+
+<section class="courses-container">
+    <section class="courses" style="padding: 0px !important">
+        <div class="flex align-items-center" id="flashSaleHeader">
+            <div style="margin-right: 125px;">
+                <p class="font-weight-bold m-0" style="font-size: 1.5rem;">Flash Sale</p>
+                <p class="m-0">Berakhirm dalam</p>
+            </div>
+            <div class="flex align-items-center">
+                <div class="flex flex-column align-items-center justify-content">
+                    <p class="m-0 flash-sale-header">Hari</p>
+                    <p class="m-0 flash-sale-counter" id="days">00</p>
+                </div>
+                <span class="mx-3" style="margin-top: 15px;">:</span>
+                <div class="flex flex-column align-items-center justify-content">
+                    <p class="m-0 flash-sale-header">Jam</p>
+                    <p class="m-0 flash-sale-counter" id="hours">00</p>
+                </div>
+                <span class="mx-3" style="margin-top: 15px;">:</span>
+                <div class="flex flex-column align-items-center justify-content">
+                    <p class="m-0 flash-sale-header">Menit</p>
+                    <p class="m-0 flash-sale-counter" id="minutes">00</p>
+                </div>
+                <span class="mx-3" style="margin-top: 15px;">:</span>
+                <div class="flex flex-column align-items-center justify-content">
+                    <p class="m-0 flash-sale-header">Detik</p>
+                    <p class="m-0 flash-sale-counter" id="seconds">00</p>
+                </div>
+            </div>
+        </div>
+        <a class="btn btn-primary" href="courses/Flash Sale">Lihat Semua</a>
+        <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+            <div class="row">
+                <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: flex-start;" class="courses-listing w-100">
+                    % for course in flash_courses.filter(course__org=partner.org).order_by('-created')[:7] if subsite else flash_courses.order_by('-created')[:7]:
+                        <li class="courses-listing-item">
+                            <article class="course" role="region" style="border-bottom:3px solid tomato">
+                                <a href="courses/${course.get('course__id')}/about">
+                                <header class="course-image">
+                                    <div class="cover-image">
+                                    <img src="${course.get('course__course_image_url')}" alt="" />
+                                    <div class="learn-more" aria-hidden="true"></div>
+                                    </div>
+                                </header>
+                                <div class="course-info" aria-hidden="true">
+                                    <h2 class="course-name">
+                                    <span class="course-organization">${course.get('course__org')}</span>
+                                    <span class="course-featured-title">${course.get('course__display_name')}</span>
+                                    <span class="course-price">${f"IDR {course.get('course__price') - (course.get('course__price')*course.get('discount')/100)}"}</span>
+                                    % if course.get('course__price') and course.get('discount'):
+                                    <span class="course-price" style="font-size: 15px !important; text-decoration: line-through;">
+                                        <small>
+                                            ${f"IDR {course.get('course__price')}" if course.get('course__price') else 'Free'}</span>
+                                        </small>
+                                    % endif
+                                    </h2>
+                                    <div>
+                                        <span class="badge badge-danger" style="margin-left: 15px;">${course.get('discount')}%</span>
+                                        <span style="font-size: 12px; font-weight: 300;">
+                                            <%
+                                                star = popular_course.filter(course__id=course.get('id')).first().get('eave') if popular_course.filter(course__id=course.get('id')) else 0
+                                                full_star_count_user = math.floor(star)
+                                                empty_star_count_user = math.floor(5-star)
+                                                half_star_count_user = 5 - full_star_count_user - empty_star_count_user
+                                            %>
+                                            % for star in range(full_star_count_user):
+                                            <img src="/static/comprehensive/images/star-primary.svg" height="20" alt="">
+                                            % endfor
+                                            % for star in range(half_star_count_user):
+                                            <img src="/static/comprehensive/images/star-primary.svg" height="20" alt="">
+                                            % endfor
+                                            % for star in range(empty_star_count_user):
+                                            <img src="/static/comprehensive/images/star-primary-empty.svg" height="20" alt="">
+                                            % endfor
+                                            <span class="text-icei-black">
+                                                | ${top_course.get(course__id=course.get('id')).get('ecount') if top_course.filter(course__id=course.get('id')) else 0} Peserta
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="course-date" aria-hidden="true">
+                                        ${f"Self-Paced" if course.get('course__self_paced') else 'Instructor-Paced'}
+                                    </div>
+                                </div>
+                                </a>
+                            </article>
+                        </li>
+                    % endfor
+                </ul>
+            </div>
+        </div>
+    </section>
+</section>
+
+<script>
+    var intervalId;
+    var targetDate = new Date('2023-06-02T00:00:00Z');
+
+    function updateCounter() {
+      var currentDate = new Date();
+
+      var timeDiff = targetDate - currentDate;
+
+      if (timeDiff < 0) {
+        $('#days').text('00');
+        $('#hours').text('00');
+        $('#minutes').text('00');
+        $('#seconds').text('00');
+        clearInterval(intervalId);
+        return;
+      };
+
+      var days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+      $('#days').text(days);
+      $('#hours').text(hours);
+      $('#minutes').text(minutes);
+      $('#seconds').text(seconds);
+    }
+
+    updateCounter();
+
+    intervalId = setInterval(updateCounter, 1000);
+
+</script>

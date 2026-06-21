@@ -1,0 +1,148 @@
+<%inherit file="main.html" />
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<section id="habungi-kami">
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-md-12 mt-5 mb-5">
+                <h1>CONTACT US</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <form action="https://uticeapp.azurewebsites.net" method="get">
+                    <input name="subject" type="hidden" class="form-control" id="name" value="Hubungi Kami" hidden/>
+                    
+                    <div class="form-group">
+                        <label for="name">Name<span class="required">*</span>:</label>
+                        <input name="to_name" type="text" class="form-control" id="name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email<span class="required">*</span>:</label>
+                        <input name="to_email" type="email" class="form-control" id="email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone-number">Phone Number<span class="required">*</span>:</label>
+                        <input name="phone-number" type="tel" class="form-control" id="phone-number" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address<span class="required">*</span>:</label>
+                        <input name="address" type="text" class="form-control" id="address" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message<span class="required">*</span>:</label>
+                        <textarea name="body" id="message" cols="30" rows="5" class="form-control"></textarea>
+                    </div>
+                    <br/>
+                    <div class="g-recaptcha" data-sitekey="6LetiWocAAAAAClZRkC8NUcKu3cKlKK4uToAJ6Y_"></div>
+                    <button id="send-message-button" class="mt-2 btn btn-primary" type="submit">Send Message</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <p>
+                    If you have any questions, we are here to help. <br />
+                    Please feel free to connect with us here:
+                </p>
+
+                <ul>
+                    <li><i class="fa fa-phone-square"></i> 021-7490941 ext. 2632</li>
+                    <li><i class="fa fa-mobile"></i>&nbsp;<a href="https://api.whatsapp.com/send/?phone=6281250504200&text&app_absent=0"> +62 812 5050 4200</a></li>
+                    <li><i class="fa fa-envelope-o"></i>&nbsp;<a href="mailto:sekretariat@icei.ac.id">sekretariat@icei.ac.id</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .required{
+        color: red;
+    }
+    
+    #habungi-kami {
+        background-color: #f5f5f5;
+        margin-top: -10px;
+        padding-bottom: 20px;
+    }
+
+    #habungi-kami h1 {
+        font-size: 1.7rem !important;
+    }
+
+    #habungi-kami .form-group {
+        margin-bottom: 0px !important;
+    }
+
+    #habungi-kami .form-group label {
+        font-style: normal !important;
+        font-weight: 400 !important;
+        color: #000 !important
+    }
+
+    #habungi-kami .form-group input,
+    #habungi-kami .form-group textarea {
+        border-radius: 0 !important;
+        border: 1px solid #797979 !important;
+    }
+
+    #habungi-kami #send-message-button {
+        background-color: #cccccc !important;
+        color: #000 !important;
+    }
+
+    ul,
+    li {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+</style>
+<script>
+    $(document).ready(function(){
+        
+        $('#send-message-button').attr('disabled',true);
+
+        $('#name').keyup(function(){
+            if($(this).val().length !=0 && $('#email').val().length !=0 && $('#phone-number').val().length !=0 && $('#address').val().length !=0 && $('#message').val().length !=0)
+                $('#send-message-button').attr('disabled', false);            
+            else
+                $('#send-message-button').attr('disabled',true);
+        })
+
+        $('#email').keyup(function(){
+            if($(this).val().length !=0 && $('#name').val().length !=0 && $('#phone-number').val().length !=0 && $('#address').val().length !=0 && $('#message').val().length !=0)
+                $('#send-message-button').attr('disabled', false);            
+            else
+                $('#send-message-button').attr('disabled',true);
+        })
+
+        $('#phone-number').keyup(function(){
+            if($(this).val().length !=0 && $('#email').val().length !=0 && $('#name').val().length !=0 && $('#address').val().length !=0 && $('#message').val().length !=0)
+                $('#send-message-button').attr('disabled', false);            
+            else
+                $('#send-message-button').attr('disabled',true);
+        })
+
+        $('#address').keyup(function(){
+            if($(this).val().length !=0 && $('#email').val().length !=0 && $('#phone-number').val().length !=0 && $('#name').val().length !=0 && $('#message').val().length !=0)
+                $('#send-message-button').attr('disabled', false);            
+            else
+                $('#send-message-button').attr('disabled',true);
+        })
+
+        $('#message').keyup(function(){
+            if($(this).val().length !=0 && $('#email').val().length !=0 && $('#phone-number').val().length !=0 && $('#address').val().length !=0 && $('#name').val().length !=0)
+                $('#send-message-button').attr('disabled', false);            
+            else
+                $('#send-message-button').attr('disabled',true);
+        })
+
+        
+
+    });
+</script>

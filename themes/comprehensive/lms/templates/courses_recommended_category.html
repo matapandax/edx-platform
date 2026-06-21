@@ -1,0 +1,44 @@
+<%
+    import math
+%>
+<section class="courses-container">
+    <section class="courses" style="padding: 0px !important">
+        <h5>Course to get you started</h5>
+        <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+            <div class="row">
+                <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: start;" class="courses-listing w-100">
+                    % for course_item in course_recommended:
+                        <li class="courses-listing-item">
+                            <article class="course" role="region" style="border-bottom:3px solid tomato; width: 220px;">
+
+                                <a href="/courses/${course_item.id}/about#">
+                                <header class="course-image">
+                                    <div class="cover-image">
+                                    <img src="${course_item.course_image_url}" style="height:100%;" alt="" />
+                                    <div class="learn-more" aria-hidden="true"></div>
+                                    </div>
+                                </header>
+                                <div class="course-info" aria-hidden="true">
+                                    <h2 class="course-name">
+                                        <span class="course-organization">${course_item.org}</span>
+                                        <span class="course-featured-title">${course_item.display_name}</span>
+                                        <span class="course-price">${f'IDR {course_price}' if course_price else 'Free'}</span>
+                                        <!-- <span style="display:block;padding: 0 15px; font-size: 10px;text-decoration: line-through;font-weight: 600;">IDR ${course_item.price}</span> -->
+                                        <div class="flex align-items-center" style="padding: 0 15px; font-size: 12px; font-weight: 300;">
+                                            <div class="svg-ratings mr-1" data-rating="${popular_course.filter(course__id=course_item.id).first().get('eave') if popular_course.filter(course__id=course_item.id) else 0}"></div> 
+                                            <span> | 
+                                                ${top_course.get(course__id=course_item.id).get('ecount') if top_course.filter(course__id=course_item.id) else 0} Learner(s)</span>
+                                        </div>
+                                    </h2>
+                                    <div class="course-date" aria-hidden="true">Self-Paced</div>
+                                </div>
+                                </a>
+                            </article>
+                        </li>
+                    % endfor
+                </ul>
+            </div>
+        </div>
+    </section>
+</section>
+

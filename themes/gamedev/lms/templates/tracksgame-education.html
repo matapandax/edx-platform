@@ -1,0 +1,170 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<main id="main" aria-label="Content" tabindex="-1">
+    <div class="hidden-xs filler"></div>
+        <section class="home">
+    <div class="cover" style="position: relative;background: url(https://i.imgur.com/G0P0yAJ.jpg);background-size: cover;background-position-y: 19em; background-position-x: 9em;padding-bottom:2em;">
+            <div class="track-container container-cover" style="padding-top:3%;">
+    <div class="">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background-color: transparent !important; margin-bottom: 0;">
+        <li class="breadcrumb-item"><a href="https://gamedev.icei.ac.id/">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Educational Game Development</li>
+      </ol>
+    </nav>
+    </div>
+                    <h1 class="header-title" style="text-align:center;">Educational Game Development</h1>
+    
+            <div class="header-description">
+            <p style="font-size:1.2em; text-align:center;">Stream ini ditujukan secara khusus untuk  pengembangan talenta pengembang game dalam dunia pendidikan untuk mengakselerasi inovasi aktivitas pembelajaran dalam berbagai bidang ilmu di berbagai tingkatan</p>
+    
+        <p style="font-size:1.2em; text-align:center;">Stream ini terdiri dari dari tiga mata kuliah utama, masing-masing berbobot 3 sks, diantaranya: Introduction to Ren’py Game Programming, Gamification for Teaching Materials, Advanced Ren’py for Educational game</p>
+            </div>
+            </div>
+    </div>
+    <div class="track-banner h-auto">
+        <div style="background:#7cb5b0;" class="banner p-5 h-100">
+        <div class="track-container banner-container h-100">
+            <div class="col-12 p-2">
+                <h1 class="text-white text-uppercase">Program Micro-credential Development Game:</h1>
+                <h1 class="text-uppercase" style="color: #015f69">Educational Game Development</h1>
+            </div>
+            <div class="row text-center p-2">
+                <div class="banner-info col-4">
+                <div class="number"><h3>Pelaksanaan</h3></div>
+                <div class="description"><h3>Februari 2023 - Juli 2023</h3></div>
+            </div>
+            <div class="banner-info col-4">
+              <div class="number"><h3>Besaran sks</h3></div>
+            <div class="description"><h3>15 sks</h3></div> 
+            </div>
+            <div class="banner-info col-4">
+              <div class="number"><h3>Tipe Pelaksanaan</h3></div>
+              <div class="description"><h3>Online</h3></div>
+            </div>
+    
+            </div>
+        </div>
+        </div>
+    </div>
+    
+    
+    <div style="padding: 40px 0;" class="courses-list-container">
+      <section class="courses-container">
+        <section class="highlighted-courses">
+            <section class="courses">
+              <ul class="courses-listing">
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:UPHx+MCED0001+2022_1" role="region" aria-label="Introduction to RenPy Game Programming" style="border-bottom:3px solid #A7B858">
+                    <a href="https://uph.icei.ac.id/courses/course-v1:UPHx+MCED0001+2022_1">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://uph.icei.ac.id/asset-v1:UPHx+MCED0001+2022_1+type@asset+block@Introduction_to_RenPy_Programming-01.jpg" alt="Introduction to RenPy Game Programming - MCED0001" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">UPHx</span>
+                          <span class="course-code">MCED0001</span>
+                          <span class="course-title">Introduction to RenPy Game Programming</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>UPHx</li>
+                          <li>MCED0001</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:UPHx+MCED0002+2022_1" role="region" aria-label="Implementing Creative Game System for RenPy" style="border-bottom:3px solid #A7B858">
+                    <a href="https://uph.icei.ac.id/courses/course-v1:UPHx+MCED0002+2022_1">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://uph.icei.ac.id/asset-v1:UPHx+MCED0002+2022_1+type@asset+block@Implementing_Game.jpg" alt="Implementing Creative Game System for RenPy - MCED0002" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">UPHx</span>
+                          <span class="course-code">MCED0002</span>
+                          <span class="course-title">Implementing Creative Game System for RenPy</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>UPHx</li>
+                          <li>MCED0002</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:UPHx+MCED0003+2022_1" role="region" aria-label="Advanced RenPy for Educational Game" style="border-bottom:3px solid #A7B858">
+                    <a href="https://uph.icei.ac.id/courses/course-v1:UPHx+MCED0003+2022_1">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://uph.icei.ac.id/asset-v1:UPHx+MCED0003+2022_1+type@asset+block@Advanced_RenPy_for_Educational_Game-03.jpg" alt="Advanced RenPy for Educational Game - MCED0003" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">UPHx</span>
+                          <span class="course-code">MCED0003</span>
+                          <span class="course-title">Advanced RenPy for Educational Game</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>UPHx</li>
+                          <li>MCED0003</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+              </ul>
+            </section>
+        </section>
+      </section>
+    </div>
+        </section>
+    </main>
+
+<%block name="js_extra">
+   <script type="text/javascript">
+      $(window).load(function() {
+         if(getParameterByName('next')) {
+              $('#login').trigger("click");
+         }
+      })
+   </script>
+</%block>
+
+% if show_signup_immediately is not UNDEFINED:
+  ## NOTE: This won't work in production, because anonymous views are cached, so it will
+  ## show either with or without this extra js for 3 minutes at a time.
+<script type="text/javascript">
+  $(window).load(function() {$('#signup_action').trigger("click");});
+</script>
+% endif

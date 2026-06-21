@@ -1,0 +1,90 @@
+<%
+    from django.db.models import Count
+%>
+<%
+  import datetime
+  from lms.djangoapps.branding import api as branding_api
+  category_tags = branding_api.get_categories(request)
+  now = datetime.datetime.now()
+  filtered_categories = [c for c in category_tags if c.courseoverview_set.exclude(is_pending=True).exclude(is_draft=True).exclude(for_publish=True).exclude(end_date__lte=now).exclude(enrollment_start__gte=now).exclude(start_date__isnull=True).exclude(end_date__isnull=True).exclude(enrollment_start__isnull=True).exclude(enrollment_end__isnull=True)]
+  sorted_categories = sorted(filtered_categories, key=lambda category: category.courseoverview_set.exclude(is_pending=True).exclude(is_draft=True).exclude(for_publish=True).exclude(end_date__lte=now).exclude(enrollment_start__gte=now).exclude(start_date__isnull=True).exclude(end_date__isnull=True).exclude(enrollment_start__isnull=True).exclude(enrollment_end__isnull=True).count(), reverse=True)[:4]
+  %>
+<section class="container mx-auto" >
+  <div>
+    <h5>Top Categories</h5>
+    <p>Topics with most courses listed</p>
+  </div>
+    <div class="row mt-3" style="margin: 0 auto;justify-content:center; width:105%;">
+        % for category in sorted_categories:
+            <div class="img-container">
+                <a href="courses/${category.tag}" class = "img-link">
+                    <img class="image" src="${f'/media/{category.image}' if category.image else 'https://icei.ac.id/asset-v1:UNJx+1410600004-00103762201016+2021.2+type@asset+block@ICE-i_cover_di_Sistem_ICEI__1_.jpg'}" style="height: 156px; width: 250px; padding: 20px 40px;" alt="${category.tag}-category">
+                    <div class="overlay">${category.tag}</div>
+                </a>
+            </div>
+        % endfor
+    </div>
+</section>
+
+<style>
+    .img-container {
+      position: relative;
+      height: 156px;
+      width: 250px;
+      margin-right: 20px;
+    }
+    
+    .image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    
+    .overlay {
+      position: absolute; 
+      bottom: 0; 
+      background: rgb(0, 0, 0);
+      background: rgba(0, 0, 0, 0.9); /* Black see-through */
+      color: #f1f1f1; 
+      height: 156px;
+      width: 250px;
+      transition: .5s ease;
+      opacity:0;
+      color: white;
+      font-size: 20px;
+      padding: 20px;
+      text-align: center;
+      padding: 60px 0;
+    }
+    
+    .img-container:hover .overlay {
+      opacity: 1;
+    }
+
+    @media screen and (max-width: 768px) {
+    .overlay {
+      /* background: rgba(234, 11, 11, 0.4); */
+      background: transparent;
+      border: 2px solid red;
+      opacity: 1;
+      display: block; 
+      margin-bottom: 10px; 
+      padding: 10px; 
+      text-align: center;
+      transition: .5s ease;
+      font-size: 15px;
+      color: #000;
+      border-radius: 10px;
+    }
+
+    .img-container {
+      margin-bottom: 10px;
+      position: static;
+    }
+
+    .img-link {
+      display: block;
+      position: relative;
+    }
+  }
+    </style>

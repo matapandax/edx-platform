@@ -1,0 +1,139 @@
+<%!
+from datetime import date
+%>
+<section class="courses-container mb-5">
+    <section class="courses" style="padding: 0px !important; width:100%;">
+        <h5>Featured Courses</h5>
+        <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+                <!-- <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: start;" class="courses-listing w-100"> -->
+                    <div id="carouselExampleControls" class="carousel slide" data-ride="carousel" style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: start; width: 100%;">
+                        <div class="carousel-inner">
+                            <% top_list = top_course_filtered[:8] %>
+                            % for pos in range(len(top_list)):
+                            <!-- %if is_archived_course: -->
+                                <% course = top_list[pos] %>
+                                %if pos == 0:
+                                    <div class="carousel-item active">
+                                %else:
+                                    <div class="carousel-item">
+                                %endif
+                                <a href="/courses/${course.get('course__id')}/about#" style="color: #000; text-decoration: none;">
+                                    <div class="card align-items-left border border-dark bg-light" style="height: 200px; display: flex; flex-direction: row; border-radius: 0.5rem; width: 100%;">
+                                        <div class="row no-gutters w-100">
+                                          <div class="col-md-4">
+                                            <img src="${course.get('course__course_image_url')}" alt="${course.get('course__display_name')}" style="object-fit: cover; display: inline-block; height: 200px;padding: 5px;" >
+                                          </div>
+                                          <div class="col-md-8">
+                                            <div class="card-body">
+                                              <h5 class="card-title">${course.get('course__display_name')}</h5>
+                                              <%
+                                                  if course.get('course__short_description'):
+                                                      desc = course.get('course__short_description')
+                                                      if len(desc) < 200:
+                                                          desc = course.get('course__short_description') 
+                                                      if len(desc) > 200:
+                                                          word_list = desc.split('. ')
+                                                          desc = ' '.join(word_list[:2])
+                                                  else:
+                                                      desc = 'No Data Available'
+                                              %>
+                                              <p class="card-text" style="font-weight: 400; font-size: small; display: inline-block; display: inline-block;">
+                                                  <span>${desc}</span>
+                                              </p>
+                                              <div class="card-course-organization py-2" style="font-weight: 600; font-size: small;">${course.get('course__org')}</div>
+                                              <%
+                                                  course_id = course.get('course__id')
+                                                  sale = flash_courses.filter(course__id=course_id).first()
+                                      
+                                                  course_price = course.get('course__price')
+                                      
+                                                  if sale:
+                                                        course_price = course_price - (course.get('course__partner_price') * (sale['discount']/100))
+                                                  elif course.get('course__discount'):
+                                                        course_price = course_price - (course.get('course__partner_price') * (course.get('course__discount')/100))
+                                                  %>
+                                                  <div class="row">
+                                                  <div class="col w-50 align-items-left">
+                                                      <div class="flex align-items-center" style="font-weight: 300;">
+                                                      <div class="svg-course-ratings mr-1" style="font-size: large;" data-rating="${popular_course.filter(course__id=course.get('course__id')).first().get('eave') if popular_course.filter(course__id=course.get('course__id')) else 0}"></div> 
+                                                      <span> | 
+                                                          ${len(top_course.filter(course__id=course.get('course__id'))) if top_course.filter(course__id=course.get('course__id')) else 0} Learner(s)</span>
+                                                      </div>  
+                                                  </div>
+                                                  <div class="col w-50 align-items-right">
+                                                      %if sale or course.get('course__discount'):
+                                                          <span class="card-course-price" style="font-size: 15px !important; text-decoration: line-through;">
+                                                                  ${course.get('course__price')}
+                                                          </span>
+                                                      %endif
+                                                      <span class="card-course-price" style="font-size: 18px !important; margin-right: -20px;">${f'IDR {course_price}' if course_price else 'Free'}</span>
+                                                  </div>
+                                                  </div>
+                                                  
+                                                  
+                                                  <div class="card-course-date" hidden>
+                                                  ${f"Self-Paced" if course.get('course__self_paced') else 'Instructor-Paced'}
+                                                  </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                    </div>
+                                </a>
+                                </div>
+                        <!-- %endif -->
+                        % endfor
+                    </div>
+                <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="sr-only">Next</span>
+                </a>
+              </div>
+        </div>
+    </section>
+</section>
+
+<style>
+    @media only screen and (max-width: 767px) {
+    /*Card Vertical layout*/
+    .card {
+        flex-direction: column !important;
+        text-align: center;
+        height: 500px !important;
+    }
+
+    /*Image full width*/
+    .col-md-4 img {
+        width: 100% !important;
+        height: auto !important;
+        object-fit: contain;
+    }
+
+    /* Description visible and readable */
+    .card-text {
+        margin-top: 10px;
+        font-size: 14px; 
+        display: block;  /* visibility */
+        text-align: center;
+    }
+
+    .card-course-organization {
+        font-size: 12px !important;
+    }
+
+    /* Adjusting course price display for mobile */
+    .card-course-price {
+        font-size: 16px !important;
+        text-align: center;
+    }
+
+    .card-body {
+        padding: 10px !important;
+        text-align: center;
+    }
+}
+
+</style>

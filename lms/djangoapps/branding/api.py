@@ -673,3 +673,50 @@ def get_home_url():
     Return Dashboard page url
     """
     return reverse('dashboard')
+
+
+class _DefaultPartnerBranding(object):
+    """
+    Small compatibility object for Prodicei theme templates.
+
+    The full Prodicei codebase adds UniversityPartner, CourseTag, and
+    notification models. The Koa baseline does not have those database tables,
+    so theme-only adoption needs safe defaults instead of importing those
+    custom models unconditionally.
+    """
+    name = 'icei'
+    label = 'ICE Institute'
+    org = 'ICEIx'
+    logo = None
+
+
+def get_header(user):
+    """
+    Return the partner branding object and lecturer flag expected by Prodicei
+    header/footer templates.
+    """
+    return _DefaultPartnerBranding(), None
+
+
+def get_partner_object(subsite):
+    """
+    Return partner branding for theme templates.
+    """
+    return _DefaultPartnerBranding()
+
+
+def get_notifications(request):
+    """
+    Return notifications expected by Prodicei notification templates.
+    """
+    return [], 0
+
+
+def get_categories(request):
+    """
+    Return course categories expected by Prodicei navigation templates.
+
+    This intentionally falls back to an empty list until the full Prodicei
+    CourseTag/partner data model is adopted.
+    """
+    return []

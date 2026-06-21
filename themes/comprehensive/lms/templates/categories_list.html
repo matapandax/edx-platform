@@ -1,0 +1,90 @@
+
+<%
+  import datetime
+  from lms.djangoapps.branding import api as branding_api
+  category_tags = branding_api.get_categories(request)
+  now = datetime.datetime.now()
+  filtered_categories = [c for c in category_tags if c.courseoverview_set.exclude(is_pending=True).exclude(is_draft=True).exclude(for_publish=True).exclude(end_date__lte=now).exclude(enrollment_start__gte=now).exclude(start_date__isnull=True).exclude(end_date__isnull=True).exclude(enrollment_start__isnull=True).exclude(enrollment_end__isnull=True)]
+  sorted_categories = sorted(filtered_categories, key=lambda category: category.courseoverview_set.exclude(is_pending=True).exclude(is_draft=True).exclude(for_publish=True).exclude(end_date__lte=now).exclude(enrollment_start__gte=now).exclude(start_date__isnull=True).exclude(end_date__isnull=True).exclude(enrollment_start__isnull=True).exclude(enrollment_end__isnull=True).count(), reverse=True)
+  
+  %>
+
+<div class="container mx-auto">
+    <!-- <h5>Explore ICE Institute (${len(new_courses_list)} Courses)</h5> -->
+    <h5>Explore ICE Institute</h5>
+    <p>Discover more learning opportunities here</p>
+    <div class="row">
+        % for category in sorted_categories:
+        <!-- <div class="col-md-3 mb-4"> -->
+        <div class="col-lg-3">
+            <a href="courses/${category.tag}" style="color: black; text-decoration: none;">
+
+            <div class="card mb-2" style="width: 340px;">
+                <img class="card-img-top" src="${f'/media/{category.image}' if category.image else 'https://icei.ac.id/asset-v1:UNJx+1410600004-00103762201016+2021.2+type@asset+block@ICE-i_cover_di_Sistem_ICEI__1_.jpg'}" style="height: 120px; width: 192px;     padding: 20px 40px;" />
+                <div class="card-body">
+                    <!-- <div class="flex align-items-center"> -->
+                        <!-- <div class="flex flex-column ml-3"> -->
+                            <h6 class="card-title">${category.tag}</h6>
+                            <p class="card-text" style="font-weight: 400">${category.courseoverview_set.exclude(is_pending=True).exclude(is_draft=True).exclude(for_publish=True).exclude(end_date__lte=now).exclude(enrollment_start__gte=now).exclude(start_date__isnull=True).exclude(end_date__isnull=True).exclude(enrollment_start__isnull=True).exclude(enrollment_end__isnull=True).count()} Courses</p>
+                        <!-- </div> -->
+                    <!-- </div> -->
+                </div>
+            </div>
+            </a>
+        </div>
+        % endfor
+    </div>
+</div>
+<style>
+    .card {
+        flex-direction: row;
+    }
+    .card img {
+    width: 50%;
+    }
+    .col-lg-3 {
+        margin-right: 90px;
+    }
+
+    @media screen and (max-width: 1200px) {
+        .card-title, .card-text {
+            font-size: smaller;
+        }
+        .col-lg-3 {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+        }
+    }
+
+    @media screen and (max-width: 992px) {
+        .card-title, .card-text {
+            font-size: unset;
+        }
+        .col-lg-3 {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+        }
+    }
+     @media screen and (max-width: 765px) {
+        .col-lg-3 {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+        }
+    }
+    @media screen and (max-width: 600px) {
+        .col-lg-3 {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+        }
+    }
+    @media screen and (max-width: 430px) {
+        .col-lg-3 {
+            padding-left: 50px;
+            margin-right: 0px;
+        }
+    }
+</style>

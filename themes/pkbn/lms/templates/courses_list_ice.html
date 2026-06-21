@@ -1,0 +1,108 @@
+<%page expression_filter="h"/>
+<%namespace name='static' file='static_content.html'/>
+<%! from django.utils.translation import ugettext as _ %>
+<section class="courses-container">
+    % if settings.FEATURES.get('COURSES_ARE_BROWSABLE'):
+<section class="courses">
+      <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+	<p class="font-weight-bold text-center base-text" style="font-size: 1.5rem;">MATA KULIAH</p>
+	<div class="row">
+	  <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: space-between;" class="courses-listing">
+	      ## limiting the course number by using HOMEPAGE_COURSE_MAX as the maximum number of courses
+		  <li class="courses-listing-item">
+		    <article class="course" id="course-v1:BINUSx+CPEN6248036+22.11" role="region" aria-label="Computer Networks" style="border-bottom:3px solid #A7B858">
+				<a href="https://binus.icei.ac.id/courses/course-v1:BINUSx+CPEN6248036+22.11/about">
+				  <header class="course-image">
+					<div class="cover-image">
+					  <img src="https://icei.ac.id/asset-v1:BINUSx+CPEN6248036+22.11+type@asset+block@Computer_Networks_Mesa_de_trabajo_1_copia_6.jpg" alt="Computer Networks - CPEN6248036" />
+					  <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+					</div>
+				  </header>
+				  <div class="course-info" aria-hidden="true">
+					<h2 class="course-name">
+					  <span class="course-organization">BINUSx</span>
+					  <span class="course-code">CPEN6248036</span>
+					  <span class="course-title">Computer Networks</span>
+					</h2>
+					<span class="course-code" style="color:black">Self-Paced</span>
+				  </div>
+				  <div class="sr">
+					<ul>
+					  <li>BINUSx</li>
+					  <li>CPEN6248036</li>
+					  <li>Self-Paced</li>
+					</ul>
+				  </div>
+				</a>
+			  </article>
+		</li>
+		<li class="courses-listing-item">
+		    <article class="course" id="course-v1:BINUSx+COMP6305036+22.11" role="region" aria-label="Computer Security" style="border-bottom:3px solid #A7B858">
+				<a href="https://binus.icei.ac.id/courses/course-v1:BINUSx+COMP6305036+22.11/about">
+				  <header class="course-image">
+					<div class="cover-image">
+					  <img src="https://icei.ac.id/asset-v1:BINUSx+COMP6305036+22.11+type@asset+block@Computer_Security_Mesa_de_trabajo_1_copia_6.jpg" alt="Computer Security - COMP6305036" />
+					  <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+					</div>
+				  </header>
+				  <div class="course-info" aria-hidden="true">
+					<h2 class="course-name">
+					  <span class="course-organization">BINUSx</span>
+					  <span class="course-code">COMP6305036</span>
+					  <span class="course-title">Computer Security</span>
+					</h2>
+					<span class="course-code" style="color:black">Self-Paced</span>
+				  </div>
+				  <div class="sr">
+					<ul>
+					  <li>BINUSx</li>
+					  <li>COMP6305036</li>
+					  <li>Self-Paced</li>
+					</ul>
+				  </div>
+				</a>
+			  </article>
+		</li>
+		<li class="courses-listing-item">
+		    <article class="course" id="course-v1:BINUSx+COMP6275036+22.11" role="region" aria-label="Artificial Intelligence" style="border-bottom:3px solid #A7B858">
+				<a href="https://binus.icei.ac.id/courses/course-v1:BINUSx+COMP6275036+22.11/about">
+				  <header class="course-image">
+					<div class="cover-image">
+					  <img src="https://icei.ac.id/asset-v1:BINUSx+COMP6275036+22.11+type@asset+block@Artificial_Intellegence_Mesa_de_trabajo_1_copia_6.jpg" alt="Artificial Intelligence - COMP6275036" />
+					  <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+					</div>
+				  </header>
+				  <div class="course-info" aria-hidden="true">
+					<h2 class="course-name">
+					  <span class="course-organization">BINUSx</span>
+					  <span class="course-code">COMP6275036</span>
+					  <span class="course-title">Artificial Intelligence</span>
+					</h2>
+					<span class="course-code" style="color:black">Self-Paced</span>
+				  </div>
+				  <div class="sr">
+					<ul>
+					  <li>BINUSx</li>
+					  <li>COMP6275036</li>
+					  <li>Self-Paced</li>
+					</ul>
+				  </div>
+				</a>
+			  </article>
+		</li>
+		  %for course in courses[:8]:              
+		<li class="courses-listing-item">
+		    <%include file="course_ice.html" args="course=course" />
+		</li>
+	      %endfor
+	  </ul>
+	</div>
+	<div class="text-center mb-3">
+	    <a type="button" href="/courses" class="btn btn-danger font-weight-bold shadow">Lihat Semua</a>
+	</div>
+      </div>
+</section>
+    ## in case there are courses that are not shown on the homepage, a 'View all Courses' link should appear
+    % endif
+</section>
+

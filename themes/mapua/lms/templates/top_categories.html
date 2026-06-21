@@ -1,0 +1,13 @@
+<%
+    from django.db.models import Count
+%>
+<section class="container mx-auto">
+    <h5>Top Categories</h5>
+    <div class="row mt-3">
+        % for category in sorted(categories, key=lambda c: c.courseoverview_set.count(), reverse=True)[:4]:
+            <div class="col-sm-6 col-md d-flex align-items-stretch m-0 top-categories-items">
+                <a href="courses/${category.tag}"><img src="${f'/media/{category.image}' if category.image else 'https://icei.ac.id/asset-v1:UNJx+1410600004-00103762201016+2021.2+type@asset+block@ICE-i_cover_di_Sistem_ICEI__1_.jpg'}" style="max-height: 240px; max-width: 240px;" alt="${category.tag}-category" border="0"></a>
+            </div>
+        % endfor
+    </div>
+</section>

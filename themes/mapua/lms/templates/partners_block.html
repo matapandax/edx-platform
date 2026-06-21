@@ -1,0 +1,47 @@
+<%
+grouped_partners = [partners[i:i+16] for i in range(0, len(partners), 16)]
+%>
+<div class="p-3 d-md-block d-sm-none" id="list">
+	<div class="text-center">
+		<p class="font-weight-bold text-center py-4" style="font-size: 1.5rem;">Mitra ICE Institute</p>
+		<div>
+			<div id="carouselPartners" class="carousel slide" data-ride="carousel">
+				<!--carousel start-->
+				<div class="carousel-inner">
+					% for index, group in enumerate(grouped_partners):
+					<div class="carousel-item ${'' if index else 'active'}">
+						<div class="container">
+							<div class="row mb-3">
+								% for partner in group:
+									<%
+									partner_logo = ('/media' + partner.logo.path.split('/media')[1]) if partner.logo else ''
+									%>
+									<div class="col-md-3 col-sm-12">
+										<div class="inner-box p-2"
+											style=" border-top-left-radius: 2rem!important; border-top-right-radius: 2rem!important;">
+											<a target="_blank"  href="/partner/${partner.name}/courses">
+												<div class="mb-2"
+												style="height: 5em;background: url(${partner_logo}) center center;background-repeat: no-repeat; background-size: contain !important; background-position: center center;">
+												</div>
+											</a>
+										</div>
+									</div>
+								% endfor
+							</div>
+						</div>
+					</div>
+					% endfor
+				</div>
+
+        <a class="carousel-control-prev" href="#carouselPartners" role="button" data-slide="prev">
+					<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+					<span class="sr-only">Previous</span>
+				</a>
+				<a class="carousel-control-next" href="#carouselPartners" role="button" data-slide="next">
+					<span class="carousel-control-next-icon" aria-hidden="true"></span>
+					<span class="sr-only">Next</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>

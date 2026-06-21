@@ -1,0 +1,12 @@
+<%page expression_filter="h" args="partner"/>
+
+<div class="bg-white">
+    <div class="container text-center base-text">
+	<p class="font-weight-bold" style="font-size: 1.5rem;">${partner.title if partner else "APA ITU ICE INSTITUTE?"}</p>
+	<hr class="mx-auto" style="display:none;width: 20%; border-top: 3px solid red;">
+	<p class="font-weight-bold" style="color:#000;"><pre>${partner.description if partner else """Indonesia Cyber Education Institute atau bisa disebut ICE Institute, merupakan lokapasar digital untuk matakuliah daring berkualitas di Indonesia. Tujuan utama dari ICE Institute
+		adalah untuk memfasilitasi penyediaan pendidikan berkualitas sekaligus menjamin kualitas layanan pembelajaran daring dan
+		pendidikan jarak jauh."""}</pre></p>
+	<a type="button" href="/tracks/about" class="btn btn-danger font-weight-bold boder-dark shadow" style="">Baca Lebih Lanjut</a>
+    </div>
+</div>

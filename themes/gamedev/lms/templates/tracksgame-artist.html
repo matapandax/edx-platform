@@ -1,0 +1,251 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<main id="main" aria-label="Content" tabindex="-1">
+    <div class="hidden-xs filler"></div>
+        <section class="home">
+    <div class="cover" style="position: relative;background: url(https://i.imgur.com/G0P0yAJ.jpg);background-size: cover;background-position-y: 19em; background-position-x: 9em;padding-bottom:2em;">
+            <div class="track-container container-cover" style="padding-top:3%;">
+    <div class="">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background-color: transparent !important; margin-bottom: 0;">
+        <li class="breadcrumb-item"><a href="https://gamedev.icei.ac.id/">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Game Artist</li>
+      </ol>
+    </nav>
+    </div>
+                    <h1 class="header-title" style="text-align:center;">Game Artist</h1>
+    
+            <div class="header-description">
+            <p style="font-size:1.2em; text-align:center;">Stream ini ditujukan untuk pengembangan talenta pengembang sumber daya objek virtual audio-visual dalam membangun game</p>
+    
+        <p style="font-size:1.2em; text-align:center;">Stream ini terdari enam matakuliah utama, diantaranya: 2D Background (3 sks), 2D Character and Animation (3 sks), UI elements (2 sks), 3D Modeling (3 sks), 3D Character and Animation (3 sks), Game Audio (1 sks)</p>
+            </div>
+            </div>
+    </div>
+    <div class="track-banner h-auto">
+        <div style="background:#b5977c;" class="banner p-5 h-100">
+        <div class="track-container banner-container h-100">
+            <div class="col-12 p-2">
+                <h1 class="text-white text-uppercase">Program Micro-credential Development Game:</h1>
+                <h1 class="text-uppercase" style="color: #384932">Game Artist</h1>
+            </div>
+            <div class="row text-center p-2">
+                <div class="banner-info col-4">
+                <div class="number"><h3>Pelaksanaan</h3></div>
+                <div class="description"><h3>Februari 2023 - Juli 2023</h3></div>
+            </div>
+            <div class="banner-info col-4">
+              <div class="number"><h3>Besaran sks</h3></div>
+            <div class="description"><h3>15 sks</h3></div> 
+            </div>
+            <div class="banner-info col-4">
+              <div class="number"><h3>Tipe Pelaksanaan</h3></div>
+              <div class="description"><h3>Online</h3></div>
+            </div>
+    
+            </div>
+        </div>
+        </div>
+    </div>
+    
+    
+    <div style="padding: 40px 0;" class="courses-list-container">
+      <section class="courses-container">
+        <section class="highlighted-courses">
+            <section class="courses">
+              <ul class="courses-listing">
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:AMIKOMx+MCGA0001+2022.2" role="region" aria-label="Game 2D Asset" style="border-bottom:3px solid #A7B858">
+                    <a href="https://amikom.icei.ac.id/courses/course-v1:AMIKOMx+MCGA0001+2022.2">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://amikom.icei.ac.id/asset-v1:AMIKOMx+MCGA0001+2022.2+type@asset+block@WhatsApp_Image_2022-03-10_at_9.57.53_AM.jpeg" alt="Game 2D Asset - MCGA0001" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">AMIKOMx</span>
+                          <span class="course-code">MCGA0001</span>
+                          <span class="course-title">Game 2D Asset</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>AMIKOMx</li>
+                          <li>MCGA0001</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:AMIKOMx+MCGA0002+2022.2" role="region" aria-label="Game 2D Animation" style="border-bottom:3px solid #A7B858">
+                    <a href="https://amikom.icei.ac.id/courses/course-v1:AMIKOMx+MCGA0002+2022.2">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://amikom.icei.ac.id/asset-v1:AMIKOMx+MCGA0002+2022.2+type@asset+block@WhatsApp_Image_2022-03-10_at_9.57.54_AM.jpeg" alt="Game 2D Animation - MCGA0002" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">AMIKOMx</span>
+                          <span class="course-code">MCGA0002</span>
+                          <span class="course-title">Game 2D Animation</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>AMIKOMx</li>
+                          <li>MCGA0002</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:AMIKOMx+MCGA0003+2022_2" role="region" aria-label="Game UI/UX" style="border-bottom:3px solid #A7B858">
+                    <a href="https://amikom.icei.ac.id/courses/course-v1:AMIKOMx+MCGA0003+2022_2">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://amikom.icei.ac.id/asset-v1:AMIKOMx+MCGA0003+2022_2+type@asset+block@WhatsApp_Image_2022-03-10_at_9.57.55_AM__1_.jpeg" alt="Game UI/UX - MCGA0003" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">AMIKOMx</span>
+                          <span class="course-code">MCGA0003</span>
+                          <span class="course-title">Game UI/UX</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>AMIKOMx</li>
+                          <li>MCGA0003</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:AMIKOMx+MCGA0004+2022.2" role="region" aria-label="Game 3D Animation" style="border-bottom:3px solid #A7B858">
+                    <a href="https://amikom.icei.ac.id/courses/course-v1:AMIKOMx+MCGA0004+2022.2">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://amikom.icei.ac.id/asset-v1:AMIKOMx+MCGA0004+2022.2+type@asset+block@WhatsApp_Image_2022-03-10_at_9.57.54_AM__1_.jpeg" alt="Game 3D Animation - MCGA0004" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">AMIKOMx</span>
+                          <span class="course-code">MCGA0004</span>
+                          <span class="course-title">Game 3D Animation</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>AMIKOMx</li>
+                          <li>MCGA0004</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:AMIKOMx+MCGA0005+2022.2" role="region" aria-label="Game 3D Modelling" style="border-bottom:3px solid #A7B858">
+                    <a href="https://amikom.icei.ac.id/courses/course-v1:AMIKOMx+MCGA0005+2022.2">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://amikom.icei.ac.id/asset-v1:AMIKOMx+MCGA0005+2022.2+type@asset+block@WhatsApp_Image_2022-03-10_at_9.57.55_AM.jpeg" alt="Game 3D Modelling - MCGA0005" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">AMIKOMx</span>
+                          <span class="course-code">MCGA0005</span>
+                          <span class="course-title">Game 3D Modelling</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>AMIKOMx</li>
+                          <li>MCGA0005</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:AMIKOMx+MCGA0006+2022.2" role="region" aria-label="Game Audio" style="border-bottom:3px solid #A7B858">
+                    <a href="https://amikom.icei.ac.id/courses/course-v1:AMIKOMx+MCGA0006+2022.2">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://amikom.icei.ac.id/asset-v1:AMIKOMx+MCGA0006+2022.2+type@asset+block@WhatsApp_Image_2022-03-10_at_9.57.55_AM__2_.jpeg" alt="Game Audio - MCGA0006" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">AMIKOMx</span>
+                          <span class="course-code">MCGA0006</span>
+                          <span class="course-title">Game Audio</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>AMIKOMx</li>
+                          <li>MCGA0006</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+              </ul>
+            </section>
+        </section>
+      </section>
+    </div>
+        </section>
+    </main>
+
+<%block name="js_extra">
+   <script type="text/javascript">
+      $(window).load(function() {
+         if(getParameterByName('next')) {
+              $('#login').trigger("click");
+         }
+      })
+   </script>
+</%block>
+
+% if show_signup_immediately is not UNDEFINED:
+  ## NOTE: This won't work in production, because anonymous views are cached, so it will
+  ## show either with or without this extra js for 3 minutes at a time.
+<script type="text/javascript">
+  $(window).load(function() {$('#signup_action').trigger("click");});
+</script>
+% endif

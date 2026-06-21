@@ -1,0 +1,66 @@
+<%
+    import math
+%>
+<section class="courses-container">
+    <section class="courses" style="padding: 0px !important">
+        <h4>Recommended Courses</h4>
+        <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+            <div class="row">
+                <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: start; width:100%; margin-left:10px; margin-right:10px;" class="courses-listing w-100">
+                    % for course_item in recommended_course[:4]:
+                        <li class="courses-listing-item">
+                            <article class="course" role="region" style="border-bottom:3px solid tomato;">
+
+                                <a href="/courses/${course_item.get('course__id')}/about#">
+                                <header class="course-image">
+                                    <div class="cover-image">
+                                    <img src="${course_item.get('course__course_image_url')}" alt="" style="height:100%;"/>
+                                    <div class="learn-more" aria-hidden="true"></div>
+                                    </div>
+                                </header>
+                                <div class="course-info" aria-hidden="true">
+                                    <h2 class="course-name">
+                                        <span class="course-organization">${course_item.get('course__org')}</span>
+                                        <span class="course-featured-title">${course_item.get('course__display_name')}</span>
+                                    </h2>
+                                        <%
+                                            sale = flash_courses.filter(course__id=course_item.get('course__id')).first()
+    
+                                            course_price = course_item.get('course__price')
+        
+                                            if sale:
+                                                course_price = course_item.get('course__price') - (course_item.get('course__partner_price') * (sale['discount']/100))
+                                            elif course_item.get('course__discount'):
+                                                course_price = course_item.get('course__price') - (course_item.get('course__partner_price') * (course_item.get('course__discount')/100))
+                                        %>
+                                    
+                                        <div>
+                                            <span class="course-price" style="font-size: 18px !important;">${f'IDR {("%.2f" % course_price)}' if course_price else 'Free'}
+                                                %if (sale or course_item.get('course__discount')) and (course_item.get('course__price') != 0):
+                                                <span class="course-price" style="padding:0 0 0 10px; font-size: 15px !important; text-decoration: line-through;">
+                                                    ${("%.2f" % course_item.get('course__price'))}
+                                                </span>
+                                                %endif
+                                            </span>
+                                          </div>
+                                        <!-- <span style="display:block;padding: 0 15px; font-size: 10px;text-decoration: line-through;font-weight: 600;">IDR ${course_item.get('course__price')}</span> -->
+                                        <div class="flex align-items-center" style="padding: 0 15px; font-size: small; font-weight: 300;">
+                                            <div class="svg-ratings mr-1" data-rating="${popular_course.filter(course__id=course_item.get('course__id')).first().get('eave') if popular_course.filter(course__id=course_item.get('course__id')) else 0}"></div> 
+                                            <span> | <% tc = top_course.filter(course__id=course_item.get('course__id')).first() %>
+                                                ${tc.get('ecount') if tc else 0} Learner(s)</span>
+                                        </div>
+                                    
+                                    <div class="course-date" aria-hidden="true" style="margin-top: 5px;">
+                                        ${f"Self-Paced" if course_item.get('course__self_paced') else 'Instructor-Paced'}
+                                    </div>
+                                </div>
+                                </a>
+                            </article>
+                        </li>
+                    % endfor
+                </ul>
+            </div>
+        </div>
+    </section>
+</section>
+

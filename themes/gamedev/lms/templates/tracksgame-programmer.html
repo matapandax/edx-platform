@@ -1,0 +1,278 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+ <main id="main" aria-label="Content" tabindex="-1">
+<div class="hidden-xs filler"></div>
+    <section class="home">
+<div class="cover" style="position: relative;background: url(https://i.imgur.com/G0P0yAJ.jpg);background-size: cover;background-position-y: 19em; background-position-x: 9em;padding-bottom:2em;">
+        <div class="track-container container-cover" style="padding-top:3%;">
+<div class="">
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb" style="background-color: transparent !important; margin-bottom: 0;">
+    <li class="breadcrumb-item"><a href="https://gamedev.icei.ac.id/">Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Game Programmer</li>
+  </ol>
+</nav>
+</div>
+                <h1 class="header-title" style="text-align:center;">Game Programmer</h1>
+
+        <div class="header-description">
+        <p style="font-size:1.2em; text-align:center;">Stream ini ditujukan untuk pengembangan talenta pengembang game dalam membangun mekanik fundamental game berdasarkan penerapan algoritma dan logika pemrograman yang berbasiskan unity game engine. </p>
+
+	<p style="font-size:1.2em; text-align:center;">Stream ini terdiri dari tujuh matakuliah utama, diantaranya :  Introduction to Game Progamming (2 sks),First Person Shooter 3D (2 sks),Pong 2D (2 sks),Third Person 3D (2 sks),Side Scrolling Platform (2 sks),Game Monetization (2 sks),Top Down Shooter 2D (2 sks).</p>
+        </div>
+        </div>
+</div>
+<div class="track-banner h-auto">
+    <div style="background:#7c9eb5;" class="banner p-5 h-100">
+	<div class="track-container banner-container h-100">
+	    <div class="col-12 p-2">
+	        <h1 class="text-white text-uppercase">Program Micro-credential Development Game:</h1>
+	        <h1 class="text-uppercase" style="color: #004aad">Game Programmer</h1>
+	    </div>
+	    <div class="row text-center p-2">
+	        <div class="banner-info col-4">
+		    <div class="number"><h3>Pelaksanaan</h3></div>
+		    <div class="description"><h3>Februari 2023 - Juli 2023</h3></div>
+            </div>
+            <div class="banner-info col-4">
+              <div class="number"><h3>Besaran sks</h3></div>
+            <div class="description"><h3>15 sks</h3></div> 
+		</div>
+		<div class="banner-info col-4">
+                    <div class="number"><h3>Tipe Pelaksanaan</h3></div>
+                    <div class="description"><h3>Online</h3></div>
+		</div>
+
+	    </div>
+	</div>
+    </div>
+</div>
+
+
+<div style="padding: 40px 0;" class="courses-list-container">
+	<section class="courses-container">
+    <section class="highlighted-courses">
+        <section class="courses">
+          <ul class="courses-listing">
+            <li class="courses-listing-item">
+              <article class="course" id="course-v1:BINUSx+MCGP0001+22.11" role="region" aria-label="Introduction to Unity Game Engine" style="border-bottom:3px solid #A7B858">
+                <a href="https://binus.icei.ac.id/courses/course-v1:BINUSx+MCGP0001+22.11">
+                  <header class="course-image">
+                    <div class="cover-image">
+                      <img src="https://binus.icei.ac.id/asset-v1:BINUSx+MCGP0001+22.11+type@asset+block@INTRODUCTION_TO_UNITY-1_Mesa_de_trabajo_1_copia_6.jpg" alt="Introduction to Unity Game Engine - MCGP0001" />
+                      <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                    </div>
+                  </header>
+                  <div class="course-info" aria-hidden="true">
+                    <h2 class="course-name">
+                      <span class="course-organization">BINUSx</span>
+                      <span class="course-code">MCGP0001</span>
+                      <span class="course-title">Introduction to Unity Game Engine</span>
+                    </h2>
+                    <span class="course-code" style="color:black">Self-Paced</span>
+                  </div>
+                  <div class="sr">
+                    <ul>
+                      <li>BINUSx</li>
+                      <li>MCGP0001</li>
+                      <li>Self-Paced</li>
+                    </ul>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="courses-listing-item">
+              <article class="course" id="course-v1:BINUSx+MCGP0002+22.11" role="region" aria-label="Pembuatan Game PONG 2D" style="border-bottom:3px solid #A7B858">
+                <a href="https://binus.icei.ac.id/courses/course-v1:BINUSx+MCGP0002+22.11">
+                  <header class="course-image">
+                    <div class="cover-image">
+                      <img src="https://binus.icei.ac.id/asset-v1:BINUSx+MCGP0002+22.11+type@asset+block@PONG_2D_Mesa_de_trabajo_1_copia_6.jpg" alt="Pembuatan Game PONG 2D - MCGP0002" />
+                      <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                    </div>
+                  </header>
+                  <div class="course-info" aria-hidden="true">
+                    <h2 class="course-name">
+                      <span class="course-organization">BINUSx</span>
+                      <span class="course-code">MCGP0002</span>
+                      <span class="course-title">Pembuatan Game PONG 2D</span>
+                    </h2>
+                    <span class="course-code" style="color:black">Self-Paced</span>
+                  </div>
+                  <div class="sr">
+                    <ul>
+                      <li>BINUSx</li>
+                      <li>MCGP0002</li>
+                      <li>Self-Paced</li>
+                    </ul>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="courses-listing-item">
+              <article class="course" id="course-v1:BINUSx+MCGP0003+22.11" role="region" aria-label="Pembuatan Game Side Scrolling/Platformer 2D" style="border-bottom:3px solid #A7B858">
+                <a href="https://binus.icei.ac.id/courses/course-v1:BINUSx+MCGP0003+22.11">
+                  <header class="course-image">
+                    <div class="cover-image">
+                      <img src="https://binus.icei.ac.id/asset-v1:BINUSx+MCGP0003+22.11+type@asset+block@SIDE_SCROLLING_PLATFORMER_Mesa_de_trabajo_1_copia_6.jpg" alt="Pembuatan Game Side Scrolling/Platformer 2D - MCGP0003" />
+                      <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                    </div>
+                  </header>
+                  <div class="course-info" aria-hidden="true">
+                    <h2 class="course-name">
+                      <span class="course-organization">BINUSx</span>
+                      <span class="course-code">MCGP0003</span>
+                      <span class="course-title">Pembuatan Game Side Scrolling/Platformer 2D</span>
+                    </h2>
+                    <span class="course-code" style="color:black">Self-Paced</span>
+                  </div>
+                  <div class="sr">
+                    <ul>
+                      <li>BINUSx</li>
+                      <li>MCGP0003</li>
+                      <li>Self-Paced</li>
+                    </ul>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="courses-listing-item">
+              <article class="course" id="course-v1:BINUSx+MCGP0004+22.11" role="region" aria-label="Pembuatan Game Top-Down Shooter 2D" style="border-bottom:3px solid #A7B858">
+                <a href="https://binus.icei.ac.id/courses/course-v1:BINUSx+MCGP0004+22.11">
+                  <header class="course-image">
+                    <div class="cover-image">
+                      <img src="https://binus.icei.ac.id/asset-v1:BINUSx+MCGP0004+22.11+type@asset+block@SHOOTER_Mesa_de_trabajo_1_copia_6.jpg" alt="Pembuatan Game Top-Down Shooter 2D - MCGP0004" />
+                      <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                    </div>
+                  </header>
+                  <div class="course-info" aria-hidden="true">
+                    <h2 class="course-name">
+                      <span class="course-organization">BINUSx</span>
+                      <span class="course-code">MCGP0004</span>
+                      <span class="course-title">Pembuatan Game Top-Down Shooter 2D</span>
+                    </h2>
+                    <span class="course-code" style="color:black">Self-Paced</span>
+                  </div>
+                  <div class="sr">
+                    <ul>
+                      <li>BINUSx</li>
+                      <li>MCGP0004</li>
+                      <li>Self-Paced</li>
+                    </ul>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="courses-listing-item">
+              <article class="course" id="course-v1:TELUx+MCGP0005+2022_2" role="region" aria-label="Pembuatan Game First Person Shooter 3D" style="border-bottom:3px solid #A7B858">
+                <a href="https://telkomuniversity.icei.ac.id/courses/course-v1:TELUx+MCGP0005+2022_2">
+                  <header class="course-image">
+                    <div class="cover-image">
+                      <img src="https://telkomuniversity.icei.ac.id/asset-v1:TELUx+MCGP0005+2022_2+type@asset+block@CardFPSX.jpg" alt="Pembuatan Game First Person Shooter 3D - MCGP0005" />
+                      <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                    </div>
+                  </header>
+                  <div class="course-info" aria-hidden="true">
+                    <h2 class="course-name">
+                      <span class="course-organization">TELUx</span>
+                      <span class="course-code">MCGP0005</span>
+                      <span class="course-title">Pembuatan Game First Person Shooter 3D</span>
+                    </h2>
+                    <span class="course-code" style="color:black">Self-Paced</span>
+                  </div>
+                  <div class="sr">
+                    <ul>
+                      <li>TELUx</li>
+                      <li>MCGP0005</li>
+                      <li>Self-Paced</li>
+                    </ul>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="courses-listing-item">
+              <article class="course" id="course-v1:TELUx+MCGP0006+2022_2" role="region" aria-label="Pembuatan Game Third Person Shooter 3D" style="border-bottom:3px solid #A7B858">
+                <a href="https://telkomuniversity.icei.ac.id/courses/course-v1:TELUx+MCGP0006+2022_2">
+                  <header class="course-image">
+                    <div class="cover-image">
+                      <img src="https://telkomuniversity.icei.ac.id/asset-v1:TELUx+MCGP0006+2022_2+type@asset+block@CardTPS.jpg" alt="Pembuatan Game Third Person Shooter 3D - MCGP0006" />
+                      <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                    </div>
+                  </header>
+                  <div class="course-info" aria-hidden="true">
+                    <h2 class="course-name">
+                      <span class="course-organization">TELUx</span>
+                      <span class="course-code">MCGP0001</span>
+                      <span class="course-title">Pembuatan Game Third Person Shooter 3D</span>
+                    </h2>
+                    <span class="course-code" style="color:black">Self-Paced</span>
+                  </div>
+                  <div class="sr">
+                    <ul>
+                      <li>TELUx</li>
+                      <li>MCGP0006</li>
+                      <li>Self-Paced</li>
+                    </ul>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="courses-listing-item">
+              <article class="course" id="course-v1:TELUx+MCGP0007+2022_2" role="region" aria-label="Penerapan Monetisasi dalam Game" style="border-bottom:3px solid #A7B858">
+                <a href="https://telkomuniversity.icei.ac.id/courses/course-v1:TELUx+MCGP0007+2022_2">
+                  <header class="course-image">
+                    <div class="cover-image">
+                      <img src="https://telkomuniversity.icei.ac.id/asset-v1:TELUx+MCGP0007+2022_2+type@asset+block@CardMonetization.jpg" alt="Penerapan Monetisasi dalam Game - MCGP0007" />
+                      <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                    </div>
+                  </header>
+                  <div class="course-info" aria-hidden="true">
+                    <h2 class="course-name">
+                      <span class="course-organization">TELUx</span>
+                      <span class="course-code">MCGP0007</span>
+                      <span class="course-title">Penerapan Monetisasi dalam Game</span>
+                    </h2>
+                    <span class="course-code" style="color:black">Self-Paced</span>
+                  </div>
+                  <div class="sr">
+                    <ul>
+                      <li>TELUx</li>
+                      <li>MCGP0007</li>
+                      <li>Self-Paced</li>
+                    </ul>
+                  </div>
+                </a>
+              </article>
+            </li>
+          </ul>
+        </section>
+    </section>
+  </section>
+</div>
+
+    </section>
+</main>
+
+<%block name="js_extra">
+   <script type="text/javascript">
+      $(window).load(function() {
+         if(getParameterByName('next')) {
+              $('#login').trigger("click");
+         }
+      })
+   </script>
+</%block>
+
+% if show_signup_immediately is not UNDEFINED:
+  ## NOTE: This won't work in production, because anonymous views are cached, so it will
+  ## show either with or without this extra js for 3 minutes at a time.
+<script type="text/javascript">
+  $(window).load(function() {$('#signup_action').trigger("click");});
+</script>
+% endif

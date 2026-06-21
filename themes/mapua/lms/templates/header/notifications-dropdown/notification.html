@@ -1,0 +1,86 @@
+<%
+  from lms.djangoapps.branding import api as branding_api
+  notifications = branding_api.get_notifications(request)
+%>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<li class="nav-item dropdown px-4">
+    <div
+      class="nav-link"
+      id="notificationDropdown"
+      role="button"
+      data-toggle="dropdown"
+      aria-haspopup="true"
+    >
+      <img src="/static/comprehensive/images/bell.svg" />
+    </div>
+    <!-- <div class="dropdown-menu rounded dropdown-menu-center border-rounded-full">
+        <ul class="nav nav-tabs" id="myTab">
+          <li class="active"><a data-target="#home" data-toggle="tab">Home</a></li>
+          <li><a data-target="#profile" data-toggle="tab">Profile</a></li>
+          <li><a data-target="#messages" data-toggle="tab">Messages</a></li>
+        </ul>
+    
+        <div class="tab-content">
+          <div class="tab-pane active" id="home">Home</div>
+          <div class="tab-pane" id="profile">Profile</div>
+          <div class="tab-pane" id="messages">Message</div>
+        </div>
+      </div> -->
+    <div
+      class="dropdown-menu rounded dropdown-menu-center border-rounded-full"
+      aria-labelledby="notificationDropdown"
+    >
+      <div class="pt-3 px-4" id="notificationContent">
+        <div class="flex justify-content-between align-items-baseline">
+            <h6>Notifikasi</h6>
+            % if not 'mitra' in request.path:
+                <div class="nav nav-tabs nav-notification-tabs text-xs" id="nav-notification-tab" role="tablist">
+                    <a class="nav-item nav-link active m-0 px-1 text-icei-primary" id="nav-notification-semua-tab" data-toggle="tab" href="#nav-notification-semua" role="tab" aria-controls="nav-notification-semua" aria-selected="true">Semua</a>
+                    % if 'admin' in request.path:
+                        <a class="nav-item nav-link m-0 px-1 text-icei-primary" id="nav-notification-transaksi-tab" data-toggle="tab" href="#nav-notification-transaksi" role="tab" aria-controls="nav-notification-transaksi" aria-selected="false">Transaksi</a>
+                    % else:
+                        <a class="nav-item nav-link m-0 px-1 text-icei-primary" id="nav-notification-transaksi-tab" data-toggle="tab" href="#nav-notification-transaksi" role="tab" aria-controls="nav-notification-transaksi" aria-selected="false">Umum</a>
+                    % endif
+                    <a class="nav-item nav-link m-0 px-1 text-icei-primary" id="nav-notification-matakuliah-tab" data-toggle="tab" href="#nav-notification-matakuliah" role="tab" aria-controls="nav-notification-matakuliah" aria-selected="false">Matakuliah</a>
+                </div>
+            % endif
+        </div>
+        <div class="flex flex-column mt-4">
+            <div class="tab-content" style="width: 25rem; white-space: initial; max-height: 350px; overflow: auto;">
+                <div class="tab-pane fade show active" id="nav-notification-semua" role="tabpanel" aria-labelledby="nav-notification-semua-tab">
+                    <%include file="notifications/admin-semua.html" args="notifications=notifications" />
+                </div>
+                <div class="tab-pane fade" id="nav-notification-transaksi" role="tabpanel" aria-labelledby="nav-notification-transaksi-tab">
+                    <%include file="notifications/admin-transaksi.html" args="notifications=notifications" />
+                </div>
+                <div class="tab-pane fade" id="nav-notification-matakuliah" role="tabpanel" aria-labelledby="nav-notification-matakuliah-tab">
+                    <%include file="notifications/admin-matakuliah.html" args="notifications=notifications" />
+                </div>
+            </div>
+            <div class="flex justify-content-center pt-3">
+              <div class="nav nav-tabs" id="v-nav-notifications" role="tablist">
+                <a href="/dashboard/notification" 
+                  class="text-icei-primary">
+                  Lihat semua notifikasi 
+                </a>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+</li>
+
+<script>
+  let pushNotificationAdmin = document.getElementById('notificationDropdown');
+  pushNotificationAdmin.addEventListener('click', (e) => {
+        axios
+        .post('/api/notifications/')
+        .then(res => {
+            console.log('Updated');
+        })
+        .catch(err => {
+          console.log('Error');
+        })
+        e.preventDefault();
+    });
+</script>

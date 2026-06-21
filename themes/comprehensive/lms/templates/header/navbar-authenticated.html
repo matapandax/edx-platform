@@ -1,0 +1,526 @@
+## mako
+
+<%page expression_filter="h" args="online_help_token, subsite"/>
+
+<%namespace name='static' file='../static_content.html'/>
+<%namespace file='../main.html' import="login_query"/>
+<%!
+from django.urls import reverse
+from django.utils.translation import ugettext as _
+from openedx.core.djangoapps.site_configuration import helpers as configuration_helpers
+from openedx.core.djangoapps.user_api.accounts.image_helpers import get_profile_image_urls_for_user
+from openedx.features.enterprise_support.utils import get_enterprise_learner_generic_name
+from lms.djangoapps.branding import api as branding_api
+from openedx.core.djangoapps.user_api.views import get_email
+from datetime import datetime
+%>
+
+<%
+  site_config, dosen = branding_api.get_header(request.user)
+  now = datetime.now()
+  category_tags = branding_api.get_categories(request)
+  filtered_categories = [c for c in category_tags if c.courseoverview_set.exclude(is_pending=True).exclude(is_draft=True).exclude(for_publish=True).exclude(end_date__lte=now).exclude(enrollment_start__gte=now).exclude(start_date__isnull=True).exclude(end_date__isnull=True).exclude(enrollment_start__isnull=True).exclude(enrollment_end__isnull=True)]
+  filtered_categories = sorted(filtered_categories, key=lambda x: x.tag)
+  email_logs = get_email(request)
+
+  self.real_user = getattr(user, 'real_user', request.user)
+  profile_image_url = get_profile_image_urls_for_user(self.real_user)['medium']
+  username = self.real_user.username
+  displayname = get_enterprise_learner_generic_name(request) or username
+
+  show_explore_courses = settings.FEATURES.get('COURSES_ARE_BROWSABLE')
+  show_sysadmin_dashboard = settings.FEATURES.get('ENABLE_SYSADMIN_DASHBOARD','') and user.is_staff
+
+  support_link = configuration_helpers.get_value('SUPPORT_SITE_LINK', settings.SUPPORT_SITE_LINK)
+  doc_link = get_online_help_info(online_help_token)['doc_url']
+
+  path = request.path in ['/dashboard/dosen', '/dashboard/admin', '/dashboard/mitra']
+  partner_path = 'partner/' in request.path
+  partner_ = f"/partner/{request.path.split('partner/')[1].split('/')[0]}" if partner_path else ''
+
+  if online_help_token == "instructor":
+    help_link = doc_link
+  elif support_link:
+    help_link = support_link
+  else:
+    help_link = doc_link
+
+%>
+<style>
+  .dropdown-toggle::after {
+    top: 40% !important;
+    right: 5px !important;
+  }
+
+  .bell-image {
+    max-width: unset !important;
+  }
+  
+  @media (max-width: 768px) {
+    .global-header .main-header .hamburger-menu {
+      margin-top: unset;
+    }
+    .mobile-nav-item {
+      font-size: 12px;
+    }
+  }
+
+
+  @media screen and (max-width: 1024px){
+    .mobile_hide{
+      display: none!important;
+    }
+    .mobile_show{
+      display: block!important;
+    }
+    .global-header .hamburger-menu {
+      margin-top: -40px;
+    }
+    .global-header .header-logo {
+      width: 300px;
+    }
+    .mobile-nav-item {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 1113px) {
+    .global-header .nav-links .nav-item a {
+        font-size: 12px;
+    }
+  }
+
+  @media only screen and (max-width: 1600px) {
+    .mobile-nav-item {
+      font-size: 12px;
+    }
+
+    #navbarHeader > .nav-item {
+      padding: 0;
+      margin: 0;
+    }
+
+    #navbarHeader > .nav-item > .nav-link > img {
+      width: 18px;
+    }
+
+    .secondary .help-link {
+      font-size: 12px;
+    }
+
+    .secondary .mobile-nav-item {
+      margin-top: -5px !important;
+    }
+
+    .caption .car-head {
+      font-size: 30px !important;
+    }
+
+    .caption .card-subheader {
+      font-size: 40px !important;
+    }
+
+    .user-image-frame {
+      height: 30px !important;
+      width: 30px !important;
+    }
+
+    .nav-item .username {
+      font-size: 12px;
+    }
+  }
+
+  .h-nav-lecturer {
+    height: 85px !important;
+  }
+
+  .h-nav-lecturer #navbarDropdown .card-body {
+    padding: .5rem !important;
+  }
+  
+  @media (max-width: 990px){
+    .dave {
+      padding: 12px 20px 12px !important;
+    }
+  }
+
+  @media (min-width: 601px) {
+    .mob-d-lg-none{
+      display: none;
+    }
+    .narbar-collapse{
+      display: flex !important;
+      flex-basis: auto;
+    }
+  }
+  
+</style>
+
+% if '/dashboard/' in request.path:
+<style>
+  .global-header {
+    height: 95px;
+  }
+</style>
+% endif
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0-beta3/css/all.min.css" rel="stylesheet">
+
+% if getattr(user, 'is_lecturer', False) or user.is_staff or getattr(user, 'is_icei_admin', False) or getattr(user, 'is_partner_admin', False):
+<style>
+  .sidebar-mobile {
+      height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      z-index: 9999;
+      background-color: #fff;
+      padding-top: 60px;
+      transition: transform 0.3s ease-in-out;
+      border-right: 1px solid;
+      display: none;
+  }
+  .sidebar-mobile a {
+      color: #000;
+      display: block;
+      padding: 15px;
+      text-decoration: none;
+  }
+  .sidebar-mobile .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+  }
+  @media (max-width: 768px) {
+      .sidebar-mobile {
+          transform: translateX(-250px);
+      }
+      .sidebar-mobile.open {
+          transform: translateX(0);
+      }
+
+      #menu-dashboard-toggle {
+          display: block;
+      }
+
+      .sidebar-mobile {
+        display: block;
+      }
+  }
+
+  @media (min-width: 769px) {
+      #menu-dashboard-toggle {
+          display: none;
+      }
+  }
+</style>
+<nav class="navbar navbar-expand-lg mb-0 pb-0 border-0 ${'h-nav-lecturer ' if getattr(user, 'is_lecturer', False) else ''}" style="height:85px;" >
+  <div class="dropdown"  style="margin-bottom: 30px;">
+    <button class="btn btn-dark d-inline-block d-lg-none ml-auto" id="menu-dashboard-toggle" type="button" style="overflow:hidden; position:absolute; float:left; display:block;z-index:1;">
+      <i class="fa fa-align-justify"></i>
+    </button>
+
+    <div class="sidebar-mobile">
+      <button class="close-btn btn btn-outline-light">&times;</button>
+      % if getattr(user, 'is_icei_admin', False) and '/dashboard/admin' in request.path:
+        <%include file="sidebar/admin-sidebar.html" />
+      % elif getattr(user, 'is_partner_admin', False) and '/dashboard/mitra' in request.path:
+        <%include file="sidebar/mitra-sidebar.html" />
+      % elif getattr(user, 'is_lecturer', False) and '/dashboard/dosen' in request.path:
+        <%include file="sidebar/dosen-sidebar.html" />
+      % endif
+      
+    </div>
+  </div>
+  <div>
+    <ul class="navbar-nav align-items-center justify-content-end" id="navbarHeader" style="height: 50px; margin-right:20px;">
+      
+      <%include file="notifications-dropdown/notification.html"/>
+      <li class="nav-item dropdown">
+        <div
+          class="nav-link"
+          id="navbarDropdown"
+          role="button"
+          data-toggle="dropdown"
+          aria-haspopup="true"
+        >
+          <div class="card rounded" id="navbox"style="width: auto; max-width:20rem; ">
+            <div class="card-body">
+              <div
+                class="d-flex align-items-center" id="boxcontent"
+              >
+                % if '/dashboard/admin' in request.path:
+                  <div class="d-flex flex-column align-items-end pr-3" style="margin: 0px;">
+                    <p class="p-0 m-0">Hello ICEI Admin</p>
+                    <h6 class="m-0 p-0 text-truncate" style="max-width: 200px;"></h6>
+                  </div>
+                % else:
+                <div class="d-flex flex-column align-items-end pr-3">
+                  <p class="p-0 m-0">Hello ${displayname.split("_", 1)[0]}</p>
+                  <h6 class="m-0 p-0 text-truncate" style="max-width: 200px;">${dosen.partner.label if dosen and '/dashboard/dosen' in request.path else site_config.label}</h6>
+                </div>
+                % endif
+                <img src="${profile_image_url if 'default_50.3455a6581573.png' not in profile_image_url else static.url('images/default-avatar.png')}" alt="" id="avataricon"/>
+                <img src="${static.url('images/menu.svg')}" class="ml-4" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="dropdown-menu w-100"
+          aria-labelledby="navbarDropdown"
+          style="position: absolute; margin-right: 15px;"
+        >            
+          %if getattr(user, 'is_lecturer', False) and '/dashboard/dosen' in request.path:
+            <a class="dropdown-item mobile-only text-dark" href="/dashboard/dosen" style="padding: 0 24px;"><img src="${static.url('images/home.svg')}" />Home</a>
+            <a class="dropdown-item mobile-only text-dark" href="/dashboard/dosen/my-courses/" style="padding: 0 24px;"> <img src="${static.url('images/books.svg')}" />My Courses</a>
+            <a class="dropdown-item" href="${f'/dashboard/mitra{partner_}/profile' if 'mitra' in request.path else '/dashboard/dosen/profile' if 'dosen' in request.path else reverse('learner_profile', kwargs={'username': username})}">
+              <img src="${static.url('images/user.svg')}" alt="" />
+              <span class="text-dark">Profile</span>
+            </a>
+
+            <a class="dropdown-item" href="${reverse('account_settings')}">
+              <img src="${static.url('images/settings.svg')}" alt="" id="settings"/>
+              <span class="text-dark">Settings</span>
+            </a>
+          
+          % elif getattr(user, 'is_icei_admin', False) and '/dashboard/admin' in request.path:
+            <a class="dropdown-item mobile-only text-dark" href="/dashboard/admin/" style="padding: 0 24px;"><span>Home</span></a>
+            <a class="dropdown-item mobile-only text-dark" href="/dashboard/admin/courses/">Courses</a>
+            <a class="dropdown-item mobile-only text-dark" href="/dashboard/admin/learners/" style="padding: 0 24px;">Learners</a>
+            <a class="dropdown-item mobile-only text-dark" href="/dashboard/admin/lecturers/" style="padding: 0 24px;">Lecturers</a>
+            <a class="dropdown-item mobile-only text-dark" href="/dashboard/admin/api-control/" style="padding: 0 24px;">API Control</a>
+            <a class="dropdown-item" href="${reverse('account_settings')}">
+              <img src="${static.url('images/settings.svg')}" alt="" />
+              <span class="text-dark">Settings</span>
+            </a>
+          
+            <a href="#"
+              style="padding: 0 24px;"
+              class="dropdown-item nav" 
+              id="v-pills-activity-logs-tab" 
+              data-toggle="pill" 
+              data-target="#v-pills-activity-logs" 
+              role="tab" 
+              aria-controls="v-pills-activity-logs" 
+              aria-selected="false"><span class="text-dark">Activity Log</span></a>
+          % else:
+            <a class="dropdown-item" href="${f'/dashboard/mitra{partner_}/profile' if 'mitra' in request.path else '/dashboard/dosen/profile' if 'dosen' in request.path else reverse('learner_profile', kwargs={'username': username})}">
+              <img src="${static.url('images/user.svg')}" alt="" />
+              <span class="text-dark">Profile</span>
+            </a>
+
+            <a class="dropdown-item" href="${reverse('account_settings')}">
+              <img src="${static.url('images/settings.svg')}" alt="" id="settings"/>
+              <span class="text-dark">Settings</span>
+            </a>
+          % endif
+          <a class="dropdown-item" href="${reverse('logout')}">
+            <img src="${static.url('images/log-out.svg')}" alt="" id="logout"/>
+            <span class="text-dark">Logout</span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<script>
+  $('#menu-dashboard-toggle').click(function () {
+      $('.sidebar-mobile').toggleClass('open');
+  });
+
+  $('.close-btn').click(function () {
+      $('.sidebar-mobile').removeClass('open');
+  });
+</script>
+% else:
+  <div class="nav-links" id="student" style="max-width: 100%; margin-right:0px;">
+    <div class="main" style="float:left;">
+      
+      % if show_dashboard_tabs and show_program_listing:
+        <div class="mobile-nav-item hidden-mobile nav-item nav-tab">
+          <a class="${'active ' if reverse('program_listing_view') in request.path else ''}tab-nav-link" href="${reverse('program_listing_view')}"
+            aria-current="${'page' if reverse('program_listing_view') == request.path else 'false'}">
+            ${_("Programs")}
+          </a>
+        </div>
+      % endif
+      % if show_explore_courses:
+        <div class="mobile-nav-item hidden-mobile nav-item dropdown" >
+          <a class="font-weight-bold" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style role="menuitem">
+            Categories
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink" style="max-height: 340px; overflow: auto;">
+            % for category in filtered_categories:
+            <a class="dropdown-item" href="${partner_}/courses/${category.tag}" >${category.tag}</a>
+            % endfor
+          </div>
+        </div>
+        <div class="mobile-nav-item hidden-mobile nav-item">
+          <a class="mobile_hide font-weight-bold program_btn_sm" href="/tracks/institusi">${_('Universities')}</a>
+          <a class="mobile_show font-weight-bold program_btn_nrml" href="/tracks/institusi">${_('Universities/Institutions')}</a>
+        </div>
+        <div class="mobile-nav-item hidden-mobile nav-item">
+          <a class="font-weight-bold " href="https://verify.accredible.com/input">${_('Certificates')}</a>
+        </div>
+              <div class="mobile-nav-item hidden-mobile nav-item">
+          <a class="font-weight-bold " href="https://icei.ac.id/news">${_('News/Info')}</a>
+        </div>
+      % endif
+      % if show_sysadmin_dashboard:
+        <div class="mobile-nav-item hidden-mobile nav-item nav-tab">
+          ## Translators: This is short for "System administration".
+          <a class="tab-nav-link" href="${reverse('sysadmin')}">${_("Sysadmin")}</a>
+        </div>
+      % endif
+    </div>
+
+    
+
+    <div class="flex" style="float:right;">
+      <div class="flex justify-content-end" style="margin: 8px 5px 0 5px;">
+        <ul class="navbar-nav align-items-center" style="margin: 0 !important;" id="navbarHeader">
+          <li class="nav-item dropdown px-2">
+            <div
+              class="nav-link"
+              id="cartDropdown"
+              role="button"
+              data-toggle="dropdown"
+              aria-haspopup="true"
+            >
+              <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+              %if cart_count:
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white">${cart_count}</span>
+              %endif
+            </div>
+  
+            <div class="dropdown-menu rounded dropdown-menu-center border-rounded-full" aria-labelledby="cartDropdown">
+              <a class="dropdown-item" href="/mycart">
+                <span class="text-dark">Shopping Cart
+                </span>
+              </a>
+              <a class="dropdown-item" href="/purchase-history">
+                <span class="text-dark">Purchase History</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+        <ul class="navbar-nav align-items-center" style="margin: 0 !important;" id="navbarHeader" id="navbarHeader">
+          <%include file="notifications-dropdown/notification.html"/>
+        </ul>
+      </div>
+      <div class="secondary flex" style="float: none;">
+        <div class="mobile_hide mobile-nav-item hidden-mobile nav-item">
+          <a class="help-link" style="margin-right:-20px;" href="https://icei.ac.id/user-guide" rel="noopener" target="_blank">${_("Help")}</a>
+        </div>
+        <%include file="user_dropdown.html"/>
+      </div>
+    </div>
+    <div class="nav-item course-search" style="float:right; margin:0px; padding:10px; padding-top: 15px; padding-right: 20px; padding-left: 20px;">
+      <a class="font-weight-bold" href="/courses/"><i class="icon fa fa-search" aria-hidden="true"></i></a>
+    </div> 
+  </div>
+% endif
+
+
+
+<style>
+  .main-header {
+    height: 70px;
+    width: auto;
+  }
+  .flex {
+    justify-content: flex-end;
+  }
+  .mobile-only {
+    display: none;
+  }
+  @media screen and (max-width:600px) and (orientation: portrait)
+  {
+
+    #coursetab{
+      display: block;
+  }
+  /* Target the images in the dropdown menu */
+  .dropdown-menu img {
+    width: 24px; /* Adjust the size as needed */
+    max-height: 24px; /* Adjust the size as needed */
+  }
+  /* Optionally, you can adjust the padding and margins for better spacing */
+    #avataricon{
+      width: 20px;
+    }
+   .ml-4{
+    width: 5px;
+   }
+   .mobile-only {
+    display: block;
+  }
+  }
+</style>
+
+
+
+% if getattr(user, 'is_partner_admin', False) and '/dashboard/mitra/partner' in request.path:
+<style>
+  #navbarHeader{
+    height: 65px;
+    width: auto;
+  }
+  #student{
+    display: none;
+  }
+
+  @media screen and (max-width:600px) and (orientation: portrait)
+  {
+    #navbarSupportedContent{
+      margin-top: 100px;
+    }
+    div.hamburger-menu{
+      display: none;
+     }
+     #navbox {
+      height: 55px;
+      margin-top: 5px;
+      width: 200px;
+     }
+     #boxcontent {
+      position: relative;
+      top: -18px; 
+      margin-bottom: 20px;
+    }
+  }
+</style>
+%endif
+
+
+% if getattr(user, 'is_icei_admin', False) and '/dashboard/admin' in request.path:
+<style>
+  @media screen and (max-width:600px) and (orientation: portrait)
+  {
+    #navbarSupportedContent{
+      margin-top: 10px;
+    }
+    div.hamburger-menu{
+      display: none;
+     }
+  }
+</style>
+
+%endif
+
+%if getattr(user, 'is_lecturer', False) or user.is_staff:
+<style>
+  @media screen and (max-width:600px) and (orientation: portrait)
+  {
+    #navbarSupportedContent{
+      margin-top: 10px;
+    }
+    div.hamburger-menu{
+      display: none;
+     }
+  }
+</style>
+
+%endif

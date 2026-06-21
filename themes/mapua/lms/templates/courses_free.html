@@ -1,0 +1,48 @@
+<%
+    import math
+%>
+<section class="courses-container">
+    <section class="courses" style="padding: 0px !important">
+        <h6>100% Free Courses</h6>
+		<p class="m-0">Start learning with free online courses</p>
+        <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+            <div class="row">
+                <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: space-between;" class="courses-listing">
+                    % for course in list(filter(lambda d: (not int(d.price)) and (partner.org == d.org if partner else True), courses))[:4]:
+                        <li class="courses-listing-item">
+                            <article class="course" role="region" style="border-bottom:3px solid tomato">
+                                <a href="courses/${course.id}/about#">
+                                <header class="course-image">
+                                    <div class="cover-image">
+                                    <img src="${course.course_image_url}" alt="" />
+                                    <div class="learn-more" aria-hidden="true"></div>
+                                    </div>
+                                </header>
+                                <div class="course-info" aria-hidden="true">
+                                    <h2 class="course-name">
+                                        <span class="course-organization">${course.org}</span>
+                                        <span class="course-featured-title">${course.display_name}</span>
+                                        <span class="course-price">Free</span>
+                                        <div class="flex align-items-center" style="padding: 0 15px; font-size: 12px; font-weight: 300;">
+                                            <div class="svg-ratings mr-1" data-rating="${popular_course.filter(course__id=course.id).first().get('eave') if popular_course.filter(course__id=course.id) else 0}"></div> 
+                                                <span> | 
+                                                    ${top_course.get(course__id=course.id).get('ecount') if top_course.filter(course__id=course.id) else 0} Peserta</span>
+                                        </div>
+                                    </h2>
+                                    <div class="course-date" aria-hidden="true">
+                                        Self-Paced
+                                    </div>
+                                </div>
+                                </a>
+                            </article>
+                        </li>
+                    % endfor
+                </ul>
+            </div>
+            <div class="text-center mb-3">
+                <a type="button" href="/courses/?pricing=free" class="btn btn-icei-mitra-secondary-outline font-weight-bold shadow" style="width: 600px">Explore More</a>
+            </div>
+        </div>
+    </section>
+</section>
+

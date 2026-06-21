@@ -1,0 +1,340 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<div class="about-us-container">
+        <div class="about-us-quote-img-one-container" style="width: 100%;">
+            <img src="https://i.imgur.com/7yHymmq.png">
+        </div>
+        <div class="about-us-tentang-container">
+            <div class="about-us-tentang">
+                <h2>ABOUT US</h2>
+                <p>ICE Institute is Indonesia Cyber
+                    Education Institute, which is an online learning center accredited by the
+                    Ministry of Education and Culture. Provides a variety of online lectures from many universities
+                    and
+                    online learning providers across Indonesia.
+                    The main objective of the ICE Institute is to facilitate the provision of quality education while
+                    ensure
+                    quality of online learning and distance education services. Through ICE Institute, users will
+                    facilitated
+                    in choosing the right online course for career development in the Industry 4.0 era </p>
+            </div>
+        </div>
+        <div class="about-us-quote-one">
+            <div class="about-us-quote-img-one-container">
+                <img src="https://i.imgur.com/HqeNGYK.png" alt="quote 1">
+            </div>
+            <div class="about-us-quote-p-one-container">
+                <p>ICE Institute is the answer to
+                    welcoming the era of
+                    industrial revolution 4.0 that has changed the way we think
+                    about education. The changes made are not
+                    just the way of teaching, but much more
+                    essential, namely a change in perspective on the
+                    the concept of education to be holistic, no longer partial.
+                    In the era of the industrial revolution 4.0, everything has become borderless with the use of
+                    computing power
+                    and unlimited data. This happens
+                    influenced by the development of the internet and
+                    digital technology as the backbone of
+                    movement and connectivity of humans and machines.</p>
+            </div>
+        </div>
+        <div class="about-us-quote-two">
+            <div class="about-us-quote-p-two-container">
+                <p>ICE Institute is expected to be able to
+                    play a role in increasing
+                    expansion of access and equitable
+                    quality of education to
+                    encourage the Education Participation Rate(APK) to
+                    40%. ICE Institute will also help
+                    fulfill the needs of lifelong
+                    learner needs through system provisioning
+                    and quality learning content
+                    that can be accessed anytime and
+                    anywhere.</p>
+            </div>
+            <div class="about-us-quote-img-two-container">
+                <img src="https://i.imgur.com/s2QWI96.png" alt="quote 2">
+            </div>
+        </div>
+    
+        <div class="container">
+            <section>
+                <h2>ABOUT US</h2>
+                <p class="about">
+                    Indonesia Cyber Education Institute, commonly known as ICE Institute, is a quality online learning
+                    marketplace. The ICE Institute platform offers a wide
+                    range of materials from leading national and international universities. These materials are
+                    accessible to students and lecturers, serving to enhance the
+                    quality of higher education in Indonesia. The platform also provides micro-credential programs that
+                    are beneficial for reskilling or upskilling the workforce in
+                    the business and industrial sectors. Thus, high-quality materials are easily and openly accessible
+                    to everyone, significantly contributing to the improvement
+                    of human resources in Indonesia. Additionally, the ICE Institute platform aims to become a quality
+                    online learning marketplace on a global scale.
+                </p>
+            </section>
+        </div>
+    
+        <div class="stats">
+            <div class="stat-box">
+                <div class="number"><img src="https://img.icons8.com/ios11/600w/FFFFFF/person-male.png">
+                    123455
+                </div>
+                <div class="label">Learners</div>
+            </div>
+            <div class="stat-box">
+                <div class="number"><img src="https://www.krenzrealestate.com/wp-content/uploads/2015/04/team.png">
+                    41
+                </div>
+                <div class="label">Partners</div>
+            </div>
+            <div class="stat-box">
+                <div class="number"><img src="https://img.icons8.com/ios-filled/50/ffffff/literature.png">
+                    123456
+                </div>
+                <div class="label">Courses</div>
+            </div>
+        </div>
+    
+        <div class="container">
+            <div class="two-column">
+                <div class="image-wrapper">
+                    <img src="https://i.imgur.com/lL7HUEA.png" alt="Prof Nizam">
+                </div>
+                <div class="quote-column">“</div>
+                <div class="text">
+                    <p class="quote">
+                        ICE Institute has successfully established itself as a quality online
+                        learning marketplace in Indonesia. Looking ahead, ICE Institute is
+                        expected to be a bridge for improving educational quality and a
+                        means for advancing the digitalization of higher education in
+                        Indonesia, and to become a regional to global online learning
+                        marketplace
+                    </p>
+                    <div class="author">Prof. Ir. Nizam, M.Sc., DIC, Ph.D., IPU, Asean Eng.</div>
+                    <div class="designation"> Director General of Higher Education, Research, and Technology for the
+                        period 2020-2024</div>
+                </div>
+            </div>
+    
+            <div class="two-column">
+                <div class="quote-column">“</div>
+                <div class="text">
+                    <p class="quote">
+                        ICE Institute holds great potential for enhancing the equitable
+                        quality of higher education graduates in Indonesia. The
+                        materials offered on the ICE Institute platform are carefully
+                        curated, ensuring their quality and making them suitable for use
+                        by universities. <br>
+                        In this era of digital transformation for knowledge enhancement,
+                        ICE Institute is an ideal platform for facilitating this
+                        transformation
+                    </p>
+                    <div class="author"> Prof. Dr. Ir. Sri Suning Kusumawardani, ST, MT</div>
+                    <div class="designation">Director of Learning and Student Affairs, Ministry of Education, Culture,
+                        Research, and Technology of the Republic of Indonesia</div>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://i.imgur.com/npBY7NT.png" alt="Dr Sri Suning">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        body {
+               margin: 0;
+               padding: 0;
+               color: #333;
+               background-color: white;
+           }
+    
+           .container {
+               width: 100%;
+           }
+    
+           h2 {
+               color: red;
+               font-weight: bold;
+           }
+    
+           section {
+               background-color: #fff;
+               padding: 20px;
+               margin-top:30px;
+               margin-bottom:30px
+           }
+    
+           .about {
+               text-align: justify;
+               margin-bottom: 25px;
+               margin-top: 25px;
+               font-size: 23px;
+           }
+    
+           .stats {
+               display: flex;
+               background-color: red;
+               justify-content: space-between;
+               width: 100%;
+               margin: 40px 0;
+               border-radius: 0 0 40px 40px;
+               height: 120px;
+           }
+    
+           .stat-box {
+               color: white;
+               padding: 30px;
+               text-align: center;
+               width: 30%;
+               box-sizing: border-box;
+           }
+    
+           .stat-box .number {
+               font-size: 32px;
+               font-weight: bold;
+           }
+           .stat-box .number img {
+               margin-top: 3px;
+               margin-right: 10px; 
+               width: 26px;
+               height: 26px;
+           }
+    
+           .stat-box .label {
+               font-size: 14px;
+               font-weight: bold;
+           }
+    
+           .two-column {
+               display: flex;
+               flex-wrap: wrap;		
+           }
+    
+           .two-column .img {
+               max-width: 100%;
+               height: auto;
+           }
+    
+           .two-column .image-wrapper {
+               position: relative;
+               width: 50%;
+               padding-top: 160px;
+               display: flex;
+               align-items: center; 
+               justify-content: center;
+           }
+    
+           .two-column .text {
+               flex: 1;
+               align-items: center;
+               padding: 60px;
+               text-align: justify;
+               width: 55%;
+           }
+    
+           .two-column .quote-column {
+               flex-basis: 10%;
+               display: flex;
+               justify-content: center;
+               align-items: start;
+               font-size: 180px;
+               color: gray;
+               font-weight: bold;
+               font-family:  Arial, sans-serif !important;
+           }
+    
+           .two-column .quote {
+               font-size: 20px;
+               font-style: italic;
+               margin-bottom: 20px;
+           }
+    
+           .two-column .author {
+               margin-top: 20px;
+               font-weight: bold;
+               color: red;
+           }
+    
+           .two-column .designation {
+               margin-left: 0;
+               color: red;
+           }
+    
+           @media only screen and (max-width: 767px) {
+               .container {
+                   width: 100%;
+                   margin: 0%;
+               }
+    
+               .stats {
+                   height: auto;
+               }
+    
+               .stat-box {
+               padding: 0px;
+               padding-top: 30px;
+               padding-bottom: 30px;
+           }
+               .stat-box .number {
+                   font-size: 15px;
+                   font-weight: bold;
+               }
+               .stat-box .number img {
+                   margin-right: 5px; 
+                   width: 15px;
+                   height: 15px;
+               }
+    
+               .stat-box .label {
+                   font-size: 10px;
+                   font-weight: bold;
+               }
+    
+               .two-column .quote-column {
+               flex-basis: 100%;
+               display: flex;
+               justify-content: center;
+               align-items: start;
+               font-size: 180px;
+               color: gray;
+               font-weight: bold;
+               height: 150px;
+           }
+    
+           .two-column .image-wrapper {
+               width: 100%;
+               margin: 0 auto;
+               padding-top: 60px;
+               height:400px;
+               background-size: cover;
+               background-position: center;
+           }
+    
+           .two-column {
+               display: flex;
+               flex-wrap: wrap;
+               margin: 0px 0;
+           }
+    
+           .two-column img{
+               display: flex;
+               flex-wrap: wrap;
+               margin: 0px 0;
+               overflow: hidden;
+           }
+    
+           .two-column .text {
+               padding: 0px;
+           }
+       }
+    </style>

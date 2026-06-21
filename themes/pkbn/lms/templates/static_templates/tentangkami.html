@@ -1,0 +1,65 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<div style="display: flex; flex-direction: column">
+<div style="position: relative;">
+<div style="width: 100%; height: 560px; background-image: url('https://i.imgur.com/7yHymmq.png'); background-repeat: no-repeat; background-size: cover;"></div>
+</div>
+<div style="background:#f3f3f3;width:100%;">
+<div style="margin:auto;padding-top:30px;padding-bottom:30px;" class="d-flex flex-column justify-content-center">
+<h2 style="color: #EE1C25; margin-bottom: 2rem;">TENTANG KAMI</h2>
+<p style="font-size: 18px; font-weight: 400; line-height: 28px;">ICE Institute adalah Indonesia Cyber Education Institute, merupakan pusat kuliah online yang terakreditasi oleh
+Kementerian Pendidikan dan Kebudayaan. Menyediakan bermacam kuliah online dari banyak Perguruan Tinggi dan
+penyedia pembelajaran daring di seluruh Indonesia.
+Tujuan utama dari ICE Institute adalah untuk memfasilitasi penyediaan pendidikan berkualitas sekaligus menjamin
+kualitas layanan pembelajaran daring dan pendidikan jarak jauh. Lewat ICE Institute, pengguna akan termudahkan
+dalam memilih kuliah online yang tepat untuk pengembangan karir di era Industri 4.0 </p>
+</div>
+</div>
+<div class="d-flex">
+<div style="width: 50%; height: auto;">
+<img src="https://i.imgur.com/HqeNGYK.png" alt="quote 1" style="height:auto; width:100%;" >
+</div>
+<div style="width: 50%; height: auto; padding: 5rem 15rem 5rem 5rem; background-color: #E2F6F9;" class="d-flex align-items-center">
+<p  style="font-size: 18px; font-weight: 400; line-height: 28px;">ICE Institute adalah jawaban untuk menyongsong era
+revolusi industri 4.0 yang telah mengubah cara pandang
+tentang pendidikan. Perubahan yang dilakukan tidak
+hanya sekadar cara mengajar, tetapi jauh yang lebih
+esensial, yakni perubahan cara pandang terhadap
+konsep pendidikan menjadi holistik, bukan lagi parsial.
+Dalam era revolusi industri 4.0 segala hal menjadi tanpa
+batas (borderless) dengan penggunaan daya komputasi
+dan data yang tidak terbatas (unlimited). Ini terjadi
+karena dipengaruhi oleh perkembangan internet dan
+teknologi digital yang masif sebagai tulang punggung
+pergerakan dan konektivitas manusia dan mesin.</p></div>
+</div>
+
+<div class="d-flex">
+<div style="width: 50%; height: auto; padding: 5rem 5rem 5rem 15rem; background-color: #E2F6F9;" class="d-flex align-items-center">
+<p style="font-size: 18px; font-weight: 400; line-height: 28px;">ICE Institute diharapkan mampu
+berperan dalam peningkatan
+perluasan akses dan pemerataan
+kualitas pendidikan untuk
+mendorong Angka Partisipasi
+Pendidikan (APK) menjadi 40%. ICE
+Institute juga akan membantu
+pemenuhan kebutuhan lifelong
+learner melalui penyediaan sistem
+dan content pembelajaran bermutu
+yang dapat diakses kapanpun dan
+dimanapun.</p>
+</div>
+<div style="width: 50%; height: auto;">
+<img src="https://i.imgur.com/s2QWI96.png" alt="quote 2" style="height:auto; width:100%;" >
+</div>
+</div>
+</div>
+</div>

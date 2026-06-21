@@ -1,0 +1,36 @@
+<%page args="notifications" expression_filter="h"/>
+<%
+    from django.db.models import Q
+%>
+% if notifications.filter(course__isnull=False):
+    % for notification in notifications.filter(course__isnull=False).order_by('-created')[:3]:
+        % if getattr(user, 'is_icei_admin', False):
+        <div class="d-flex align-items-center justify-content-between"  style="background-color: ${'#fff' if notification.has_read_admin else '#eee'}; border-radius: 10px; padding: 10px 10px; margin-bottom: 5px;">
+        % elif getattr(user, 'is_lecturer', False) or getattr(user, 'is_partner_admin', False):
+        <div class="d-flex align-items-center justify-content-between"  style="background-color: ${'#fff' if notification.has_read_mitra else '#eee'}; border-radius: 10px; padding: 10px 10px; margin-bottom: 5px;">
+        % else:
+        <div class="d-flex align-items-center justify-content-between"  style="background-color: ${'#fff' if notification.is_read else '#eee'}; border-radius: 10px; padding: 10px 10px; margin-bottom: 5px;">
+        % endif
+            <div style="width:180%;">
+                <div class="flex align-items-baseline">
+                    <img style="width:10px;" src="/static/comprehensive/images/dot-primary.svg" alt="" class="mr-2" />
+                    <div class="flex flex-column" style="width:100%;">
+                        <span class="font-weight-bold">${notification.message.replace('User', notification.user.username) if 'User' in notification.message else notification.message}
+                        </span>
+                        % if notification.user != request.user:
+                            <span>${notification.user.email}</span>
+                        % endif
+                        <small>${notification.created.strftime('%d %b, %y %H:%M')}</small>
+                    </div>
+                </div>
+            </div>
+            <div style="width:150px; height: 60px;">
+                <img style="width: 50px !important; height: 50px !important; max-height: 50px !important;" src="/static/comprehensive/images/profile-empty.png" alt="" />
+            </div>
+        </div>
+    % endfor
+% else:
+<div class="d-flex align-items-center">
+    No notification
+</div>
+% endif

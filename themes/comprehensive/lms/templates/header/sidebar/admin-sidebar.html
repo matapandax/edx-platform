@@ -1,0 +1,179 @@
+<style>
+  #contentSubmenu li {
+    width: 100%;
+  }
+
+  #vouchersSubmenu li {
+    width: 100%;
+  }
+
+  #transactionsSubmenu li {
+    width: 100%;
+  }
+
+  #partnersSubmenu li {
+    width: 100%;
+  }
+
+  .list-unstyled{
+    overflow: hidden;
+  }
+
+  @media only screen and (max-width: 600px) {
+    
+  }
+</style>
+
+<ul class="list-unstyled components nav nav-tabs" style="display: block;" role="tablist">
+    
+  <li>
+    <a href="/dashboard/admin/" 
+      class="text-dark user ">
+      <span>Home</span>
+    </a>
+  </li>
+  % if user_rules.filter(rule__rule='Partners').exists():
+    <li>
+      <a
+        href="#partnersMobileSubmenu"
+        data-toggle="collapse"
+        aria-expanded="false"
+        class="dropdown-toggle text-dark user"
+      >
+        <span>
+          Partners
+        </span>
+      </a>
+      <ul class="collapse list-unstyled nav nav-tabs" id="partnersMobileSubmenu">
+        <li>
+          <a href="/dashboard/admin/partner/list/"
+          class="text-dark user" >Partners list</a>
+        </li>
+        % if user_rules.filter(rule__rule='Partners', can_write=True, can_read=True).exists():
+        <li>
+          <a href="/dashboard/admin/partner/add/"
+          class="text-dark user">Add Partner</a>
+        </li>
+        % endif
+      </ul>
+    </li>
+  % endif
+  % if user_rules.filter(rule__rule='Courses').exists():
+  <li>
+    <a href="/dashboard/admin/courses/" 
+    class="text-dark user">
+      <span>Courses</span>
+    </a>
+  </li>
+  % endif
+  % if user_rules.filter(rule__rule='Transactions').exists():
+  <li>
+    <a
+    href="#transactionsMobileSubmenu"
+    data-toggle="collapse"
+    aria-expanded="false"
+    class="dropdown-toggle text-dark user"
+    >
+    <span>
+      Transactions
+    </span>
+    </a>
+    <ul class="collapse list-unstyled nav nav-tabs" id="transactionsMobileSubmenu">
+      <li>
+        <a href="/dashboard/admin/transactions/icei/"
+        class="text-dark user">ICE - I Income Report</a>
+      </li>
+      <li>
+        <a href="/dashboard/admin/transactions/all/"
+        class="text-dark user">Partners Transactions</a>
+      </li>
+    </ul>
+  </li>
+  % endif
+  % if user_rules.filter(rule__rule='Learners').exists():
+    <li>
+      <a href="/dashboard/admin/learners/" 
+      class="text-dark user">
+      <span>Learners</span>
+    </a>
+  </li>
+  % endif
+  % if user_rules.filter(rule__rule='Lecturers').exists():
+  <li>
+    <a href="/dashboard/admin/lecturers/" 
+    class="text-dark user">
+    <span>Lecturers</span>
+    </a>
+  </li>
+  % endif
+  % if user_rules.filter(rule__rule='API').exists():
+  <li>
+    <a href="/dashboard/admin/api-control/" 
+      class="text-dark user">
+      <span>API Control</span>
+    </a>
+  </li>
+  % endif
+  % if user_rules.filter(rule__rule='Vouchers').exists():
+  <li>
+    <a
+    href="#vouchersMobileSubmenu"
+    data-toggle="collapse"
+    aria-expanded="false"
+    class="dropdown-toggle text-dark user"
+    >
+    <span>
+      Vouchers & Flash Sales
+      </span>
+    </a>
+    <ul class="collapse list-unstyled nav nav-tabs" id="vouchersMobileSubmenu">
+      <li>
+        <a href="/dashboard/admin/vouchers/"
+        class="text-dark user">Discount list</a>
+      </li>
+      % if user_rules.filter(rule__rule='Vouchers', can_write=True, can_read=True).exists():
+      <li>
+        <a href="/dashboard/admin/vouchers/add/"
+        class="text-dark user">New Voucher</a>
+      </li>
+      % endif
+    </ul>
+  </li>
+  % endif
+  % if user_rules.filter(rule__rule='Content').exists():
+  <li>
+    <a
+      href="#contentMobileSubmenu"
+      data-toggle="collapse"
+      aria-expanded="false"
+      class="dropdown-toggle text-dark user"
+    >
+    <span>
+      Content
+      </span>
+    </a>
+    <ul class="collapse list-unstyled nav nav-tabs" id="contentMobileSubmenu">
+      <li>
+        <a href="/dashboard/admin/announcements/"
+        class="text-dark user">Announcements</a>
+      </li>
+      <li>
+        <a href="/dashboard/admin/slides/"
+        class="text-dark user">Slides</a>
+      </li>
+      <li>
+        <a href="/dashboard/admin/articles/"
+        class="text-dark user">Articles</a>
+      </li>
+    </ul>
+  </li>
+  % endif
+  % if user.is_superuser and user_rules.filter(rule__rule='Rules').exists():
+    <li>
+      <a href="/dashboard/admin/rules/" 
+        class="text-dark user">
+        <span>Rules</span>
+      </a>
+    </li>
+  % endif
+</ul>

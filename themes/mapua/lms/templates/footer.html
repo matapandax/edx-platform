@@ -1,0 +1,347 @@
+## mako
+<%page expression_filter="h"/>
+<%!
+  from django.urls import reverse
+  from django.utils.translation import ugettext as _
+  from lms.djangoapps.branding.api import get_footer
+  from lms.djangoapps.branding import api as branding_api
+  from openedx.core.djangoapps.lang_pref.api import footer_language_selector_is_enabled
+%>
+<% 
+  footer = get_footer(is_secure=is_secure)
+  site_config, dosen = branding_api.get_header(request.user)
+  logo_path = ('/media' + site_config.logo.path.split('/media')[1]) if site_config.logo else '/static/comprehensive/images/ICE_Institute_logo.0efdedb304d8.png'
+  path_admin = '/dashboard/admin' in request.path
+  path_dosen = '/dashboard/dosen' in request.path
+  partner_path = 'partner/' in request.path
+  partner_ = f"/partner/{request.path.split('partner/')[1].split('/')[0]}" if partner_path else ''
+%>
+<% icp_license_info = getattr(settings, 'ICP_LICENSE_INFO', {})%>
+<%namespace name='static' file='static_content.html'/>
+
+% if uses_bootstrap:
+<div class="wrapper wrapper-footer position-relative" style="box-shadow:none !important; border-top: 1px solid rgba(0,0,0,0.3);padding: 25px 10px 30px 10px;
+      background: #fbfbfb; clear: both;margin-top: 0px;box-shadow: none !important;">
+        <footer id="footer-openedx" class="grid-container"
+          ## When rendering the footer through the branding API,
+          ## the direction may not be set on the parent element,
+          ## so we set it here.
+          % if bidi:
+            dir=${bidi}
+          % endif
+        >
+          <div class="colophon">
+            <nav class="nav-colophon" aria-label="${_('About')}">
+              <ol>
+                  % for item_num, link in enumerate(footer['navigation_links'], start=1):
+                  <li class="nav-colophon-0${item_num}">
+                    <a id="${link['name']}" href="${link['url']}">${link['title']}</a>
+                  </li>
+                  % endfor
+              </ol>
+            </nav>
+    
+            % if context.get('include_language_selector', footer_language_selector_is_enabled()):
+                <%include file="${static.get_template_path('widgets/footer-language-selector.html')}"/>
+            % endif
+    
+            <div class="wrapper-logo">
+              <p>
+                <a href="/">
+                  ## The default logo is a placeholder.
+                  ## You can either replace this link entirely or update
+                  ## the FOOTER_ORGANIZATION_IMAGE in Django settings.
+                  ## If you customize FOOTER_ORGANIZATION_IMAGE, then the image
+                  ## can be included in the footer on other sites
+                  ## (e.g. a blog or marketing front-end) to provide a consistent
+                  ## user experience.  See the branding app for details.
+                  <img alt="${_('organization logo')}" height="50em" src="${static.url("images/ICE_Institute_logo.png")}">
+                </a>
+              </p>
+            </div>
+    
+            ## Site operators: Please do not remove this paragraph! This attributes back to edX and makes your acknowledgement of edX's trademarks clear.
+    
+              <p class="copyright">
+                ICE Institute adalah tempat dimana kamu dapat belajar dimanapun dan kapanpun di kampus yang kamu sukai! Sekarang kamu dapat belajar dari semua universitas-universitas terbaik di Indonesia
+    
+    
+    
+                
+                  % if icp_license_info.get('icp_license'):
+                    ${u" | {text}".format(text=icp_license_info.get('text'))}
+    
+                  % endif
+              </p>
+    
+            <nav class="nav-legal" aria-label="${_('Legal')}">
+              <ul class="footer_links" style="list-style: none;margin: 0px;padding: 0px;">
+                % for item_num, link in enumerate(footer['legal_links'], start=1):
+                 <!--<li class="nav-legal-0${item_num}">
+                    <a href="${link['url']}">${link['title']}</a>
+                  </li>-->
+                % endfor
+                <!--<li><a href="${footer['edx_org_link']['url']}">${footer['edx_org_link']['text']}</a></li>-->
+                <li style="display: inline-block;font-size: 0.6875em;">
+                  <a href="/">Beranda</a>
+                </li>&nbsp;-&nbsp;
+                <li style="display: inline-block;font-size: 0.6875em;">
+                  <a href="/tracks/about/">Tentang ICE Institute</a>
+                </li>&nbsp;-&nbsp;
+                <li style="display: inline-block;font-size: 0.6875em;">
+                  <a href="${partner_}/courses">Mata Kuliah</a>
+                </li>&nbsp;-&nbsp;
+                <li style="display: inline-block;font-size: 0.6875em;">
+                  <a href="/#list">Universitas</a>
+                </li>&nbsp;-&nbsp;
+                <li style="display: inline-block;font-size: 0.6875em;">
+                  <a href="https://verify.accredible.com/input">Cek Sertifikat</a>
+                </li>&nbsp;-&nbsp;
+                <li style="display: inline-block;font-size: 0.6875em;">
+                  <a href="/faq">FAQ</a>
+                </li>&nbsp;-&nbsp;
+                <li style="display: inline-block;font-size: 0.6875em;">
+                  <a href="/hubungi-kami">Hubungi Kami</a>
+                </li>&nbsp;-&nbsp;
+                <li style="display: inline-block;font-size: 0.6875em;">
+                  <a href="https://info.icei.ac.id/panduan" target="_blank">${_("Bantuan")}</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+    
+          ## Please leave this link and use one of the logos provided
+          ## The OpenEdX link may be hidden when this view is served
+          ## through an API to partner sites (such as marketing sites or blogs),
+          ## which are not technically powered by OpenEdX.
+          % if not hide_openedx_link:
+          <div class="footer-about-openedx">
+            <div class="footer_last_child">
+              <!--<a href="${footer['openedx_link']['url']}">
+                <img src="${footer['openedx_link']['image']}" alt="${footer['openedx_link']['title']}" width="175" />
+              </a>-->
+              <h5 style="color:red;">Alamat</h5>
+              <p style="font-size: 14px;">ICE Institute<br>
+              Universitas Terbuka<br>
+              Gedung LPPMP Lantai 2<br>
+              Jl. Cabe Raya Pondok Cabe, Pamulang,<br>
+              Tangerang Selatan Banten - 15437<br>
+              <i class="fa fa-phone"></i>&nbsp;0812 5050 4200<br>
+              <i class="fa fa-envelope"></i>&nbsp;<span style="color:red;">sekretariat@icei.ac.id</span><br>
+              <i class="fa fa-globe"></i>&nbsp;<span style="color:red;">https://icei.ac.id</span><br>
+            </p>
+            <div class="sc_icons_container" style="display:flex;justify-content: flex-start;">
+              <div>
+                <a href="https://www.facebook.com/ice.institut">
+                  <img style="max-width:35px;" src="https://cdn2.iconfinder.com/data/icons/social-media-2285/512/1_Facebook_colored_svg_copy-128.png">
+                <a>
+              </div> 
+              <div>
+                <a href="https://twitter.com/ice_institute_">
+                  <img style="max-width:35px;" src="https://cdn4.iconfinder.com/data/icons/social-media-icons-the-circle-set/48/twitter_circle-128.png">
+                <a>
+              </div>
+              <div>
+                <a href="https://www.instagram.com/ice.institute/">
+                  <img style="max-width:35px;" src="https://cdn0.iconfinder.com/data/icons/social-media-circle-6/1024/instagram-128.png">
+                <a>
+              </div>  
+              <div>
+                <a href="https://www.youtube.com/channel/UC2tFtypIqAUXk3FK6V4a5cg">
+                  <img style="max-width:35px;" src="https://cdn3.iconfinder.com/data/icons/capsocial-round/500/youtube3-128.png">
+                <a>
+              </div> 
+              <div>
+                <a href="#">
+                  <img style="max-width:35px;" src="https://cdn3.iconfinder.com/data/icons/free-social-icons/67/linkedin_circle_color-128.png">
+                <a>
+              </div> 
+              <div>
+                <a href="#">
+                  <img style="max-width:35px;" src="https://cdn0.iconfinder.com/data/icons/social-circle-3/72/Whatsapp-128.png">
+                <a>
+              </div>                     
+            </div>
+          </div>
+          </div>
+          % endif
+        </footer>
+      </div>
+% else:
+  <div class="wrapper wrapper-footer position-relative">
+    <footer id="footer-openedx" class="grid-container"
+      ## When rendering the footer through the branding API,
+      ## the direction may not be set on the parent element,
+      ## so we set it here.
+      % if bidi:
+        dir=${bidi}
+      % endif
+    >
+      <div class="colophon">
+        <nav class="nav-colophon" aria-label="${_('About')}">
+          <ol>
+              % for item_num, link in enumerate(footer['navigation_links'], start=1):
+              <li class="nav-colophon-0${item_num}">
+                <a id="${link['name']}" href="${link['url']}">${link['title']}</a>
+              </li>
+              % endfor
+          </ol>
+        </nav>
+
+        % if context.get('include_language_selector', footer_language_selector_is_enabled()):
+            <%include file="${static.get_template_path('widgets/footer-language-selector.html')}"/>
+        % endif
+
+        <div class="wrapper-logo">
+          <p>
+            <a href="/">
+              ## The default logo is a placeholder.
+              ## You can either replace this link entirely or update
+              ## the FOOTER_ORGANIZATION_IMAGE in Django settings.
+              ## If you customize FOOTER_ORGANIZATION_IMAGE, then the image
+              ## can be included in the footer on other sites
+              ## (e.g. a blog or marketing front-end) to provide a consistent
+              ## user experience.  See the branding app for details.
+              <img alt="${_('organization logo')}" height="50em" src="${static.url("images/ICE_Institute_logo.png")}">
+            </a>
+          </p>
+        </div>
+
+        ## Site operators: Please do not remove this paragraph! This attributes back to edX and makes your acknowledgement of edX's trademarks clear.
+
+          <p class="copyright">
+            ICE Institute adalah tempat dimana kamu dapat belajar dimanapun dan kapanpun di kampus yang kamu sukai! Sekarang kamu dapat belajar dari semua universitas-universitas terbaik di Indonesia
+
+
+
+            
+              % if icp_license_info.get('icp_license'):
+                ${u" | {text}".format(text=icp_license_info.get('text'))}
+
+              % endif
+          </p>
+
+        <nav class="nav-legal" aria-label="${_('Legal')}">
+          <ul class="footer_links">
+            % for item_num, link in enumerate(footer['legal_links'], start=1):
+             <!--<li class="nav-legal-0${item_num}">
+                <a href="${link['url']}">${link['title']}</a>
+              </li>-->
+            % endfor
+            <!--<li><a href="${footer['edx_org_link']['url']}">${footer['edx_org_link']['text']}</a></li>-->
+            <li>
+              <a href="/">Beranda</a>
+            </li>
+            <li>
+              <a href="/tracks/about/">Tentang ICE Institute</a>
+            </li>
+            <li>
+              <a href="${partner_}/courses">Mata Kuliah</a>
+            </li>
+            <li>
+              <a href="https://icei.ac.id/#partners">Universitas</a>
+            </li>
+            <li>
+              <a href="https://verify.accredible.com/input">Cek Sertifikat</a>
+            </li>
+            <li>
+              <a href="/faq">FAQ</a>
+            </li>
+            <li>
+              <a href="/hubungi-kami">Hubungi Kami</a>
+            </li>
+            <li>
+              <a href="https://info.icei.ac.id/panduan" target="_blank">${_("Bantuan")}</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      ## Please leave this link and use one of the logos provided
+      ## The OpenEdX link may be hidden when this view is served
+      ## through an API to partner sites (such as marketing sites or blogs),
+      ## which are not technically powered by OpenEdX.
+      % if not hide_openedx_link:
+      <div class="footer-about-openedx">
+        <div class="footer_last_child">
+          <!--<a href="${footer['openedx_link']['url']}">
+            <img src="${footer['openedx_link']['image']}" alt="${footer['openedx_link']['title']}" width="175" />
+          </a>-->
+          <h5 style="color:red;">Alamat</h5>
+          <p style="font-size: 14px;">ICE Institute<br>
+          Universitas Terbuka<br>
+          Gedung LPPMP Lantai 2<br>
+          Jl. Cabe Raya Pondok Cabe, Pamulang,<br>
+          Tangerang Selatan Banten - 15437<br>
+          <i class="fa fa-phone"></i>&nbsp;0812 5050 4200<br>
+          <!--<i class="fa fa-envelope"></i>&nbsp;<span style="color:red;">sekretariat@icei.ac.id</span><br>
+          <i class="fa fa-globe"></i>&nbsp;<span style="color:red;">https://dev-lms.icei.ac.id</span><br>-->
+	  <span style="color:red; display: inline-block !important;">
+	  	<i style="color:black" class="fa fa-envelope"></i>&nbsp;<a style="display: block !important; font-weight: normal !important; " href="mailto:sekretariat@icei.ac.id">sekretariat@icei.ac.id</a>
+	  </span>
+	  <br>
+          <span style="color:red; display: inline-block !important;">
+          	<i style="color:black" class="fa fa-globe"></i>&nbsp;<a style="display: block !important; font-weight: normal !important; " href="https://dev-lms.icei.ac.id">www.icei.ac.id</a>
+          </span>
+	  <br>
+        </p>
+        <div class="sc_icons_container" style="display:flex;justify-content: flex-start;">
+          <div>
+            <a href="https://www.facebook.com/ice.institut">
+              <img style="max-width:35px;" src="https://cdn2.iconfinder.com/data/icons/social-media-2285/512/1_Facebook_colored_svg_copy-128.png">
+            <a>
+          </div> 
+          <div>
+            <a href="https://twitter.com/ice_institute_">
+              <img style="max-width:35px;" src="https://cdn4.iconfinder.com/data/icons/social-media-icons-the-circle-set/48/twitter_circle-128.png">
+            <a>
+          </div>
+          <div>
+            <a href="https://www.instagram.com/ice.institute/">
+              <img style="max-width:35px;" src="https://cdn0.iconfinder.com/data/icons/social-media-circle-6/1024/instagram-128.png">
+            <a>
+          </div>  
+          <div>
+            <a href="https://www.youtube.com/channel/UC2tFtypIqAUXk3FK6V4a5cg">
+              <img style="max-width:35px;" src="https://cdn3.iconfinder.com/data/icons/capsocial-round/500/youtube3-128.png">
+            <a>
+          </div> 
+          <div>
+            <a href="https://www.linkedin.com/in/ice-institute-9372b1218">
+              <img style="max-width:35px;" src="https://cdn3.iconfinder.com/data/icons/free-social-icons/67/linkedin_circle_color-128.png">
+            <a>
+          </div> 
+          <div>
+            <a href="https://api.whatsapp.com/send/?phone=6281250504200&text&app_absent=0">
+              <img style="max-width:35px;" src="https://cdn0.iconfinder.com/data/icons/social-circle-3/72/Whatsapp-128.png">
+            <a>
+          </div>                     
+        </div>
+      </div>
+      </div>
+      % endif
+    </footer>
+  </div>
+% endif
+<div style="margin:auto;max-width:1140px;text-align: center;font-weight:400;color:red;font-size:12px;">
+  © 2021 ICE Institute. All rights reserved.
+</div>
+% if include_dependencies:
+  <%static:js group='base_vendor'/>
+  <%static:css group='style-vendor'/>
+  <%include file="widgets/segment-io.html" />
+  <%include file="widgets/segment-io-footer.html" />
+% endif
+% if footer_css_urls:
+  % for url in footer_css_urls:
+    <link rel="stylesheet" type="text/css" href="${url}"></link>
+  % endfor
+% endif
+
+<style>
+  @media screen and (max-width: 980px) {
+      h5 {
+      text-align: center !important;
+    }
+  }
+</style>

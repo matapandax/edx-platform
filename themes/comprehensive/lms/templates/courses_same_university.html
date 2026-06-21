@@ -1,0 +1,65 @@
+<%
+    import math
+%>
+<section class="courses-container">
+    <section class="courses" style="padding: 0px !important">
+        <h5>Courses from Same University</h5>
+        <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+            <div class="row">
+                <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: start;" class="courses-listing w-100">
+                    % for course_item in course_same_university:
+                        <li class="courses-listing-item">
+                            <article class="course" role="region" style="border-bottom:3px solid tomato">
+
+                                <a href="/courses/${course_item.id}/about#">
+                                <header class="course-image">
+                                    <div class="cover-image">
+                                    <img style="width: 100%; height:100%;" src="${course_item.course_image_url}" alt="" />
+                                    <div class="learn-more" aria-hidden="true"></div>
+                                    </div>
+                                </header>
+                                <div class="course-info" aria-hidden="true">
+                                    <h2 class="course-name">
+                                        <span class="course-organization">${course_item.org}</span>
+                                        <span class="course-featured-title">${course_item.display_name}</span>
+                                        <% 
+                                            sale = flash_courses.filter(course__id=course_item.id).first()
+
+                                            course_price = course_item.price
+
+                                            if sale:
+                                                course_price = course_item.price - (course_item.partner_price * (sale['discount']/100))
+                                            elif course_item.discount:
+                                                course_price = course_item.price - (course_item.partner_price * (course_item.discount/100))
+                                        %>
+                                        <div style="height:50px;">
+                                        <!-- <span class="course-price">IDR ${course_item.price}</span> -->
+                                        <p class="course-price" style="font-size: 18px !important; margin-right: -20px; margin-bottom: 5px !important;">${f'IDR {course_price}' if course_price else 'Free'}</p>
+                                        %if (sale or course_item.discount) and (course_item.price != 0):
+                                        <p class="course-price" style="font-size: 15px !important; text-decoration: line-through; margin: 0 !important; color:grey; font-weight: 500;">
+                                            ${f'IDR {course_item.price}'}
+                                        </p>
+                                        %endif
+                                        </div>
+
+                                        <!-- <span style="display:block;padding: 0 15px; font-size: 10px;text-decoration: line-through;font-weight: 600;">IDR ${course_item.price}</span> -->
+                                        <div class="flex align-items-center" style="padding: 0 15px; font-size: 12px; font-weight: 300;">
+                                            <div class="svg-ratings mr-1" data-rating="${popular_course.filter(course__id=course_item.id).first().get('eave') if popular_course.filter(course__id=course_item.id) else 0}"></div> 
+                                            <span> | 
+                                                ${top_course.get(course__id=course_item.id).get('ecount') if top_course.filter(course__id=course_item.id) else 0} Learner(s)</span>
+                                        </div>
+                                    </h2>
+                                    <div class="course-date" aria-hidden="true">
+                                        ${f"Self-Paced" if course_item.self_paced else 'Instructor-Paced'}
+                                    </div>
+                                </div>
+                                </a>
+                            </article>
+                        </li>
+                    % endfor
+                </ul>
+            </div>
+        </div>
+    </section>
+</section>
+

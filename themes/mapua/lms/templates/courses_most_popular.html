@@ -1,0 +1,44 @@
+<section class="courses-container">
+    <section class="courses" style="padding: 0px !important">
+        <h5>Most Popular Courses</h5>
+		<p class="m-0">Courses with the most participant right now</p>
+        <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+            <div class="row">
+                <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: start;" class="courses-listing w-100">
+                    % for course in top_course[:7]:
+                        <li class="courses-listing-item">
+                            <article class="course" role="region" style="border-bottom:3px solid tomato">
+                                <a href="courses/${course.get('course__id')}/about#">
+                                <header class="course-image">
+                                    <div class="cover-image">
+                                    <img src="${course.get('course__course_image_url')}" alt="" />
+                                    <div class="learn-more" aria-hidden="true"></div>
+                                    </div>
+                                </header>
+                                <div class="course-info" aria-hidden="true">
+                                    <h2 class="course-name">
+                                    <span class="course-organization">${course.get('course__org')}</span>
+                                    <span class="course-featured-title">${course.get('course__display_name')}</span>
+                                    <span class="course-price">${f"IDR {course.get('course__price')}" if course.get('course__price') else 'Free'}</span>
+                                    <div class="flex align-items-center" style="padding: 0 15px; font-size: 12px; font-weight: 300;">
+                                        <div class="svg-ratings mr-1" data-rating="${course.get('rating')}"></div> 
+                                        <span>| ${course.get('ecount')} Peserta</span>
+                                    </div>
+                                    </h2>
+                                    <div class="course-date" aria-hidden="true">
+                                        ${f"Self-Paced" if course.get('course__self_paced') else 'Instructor-Paced'}
+                                    </div>
+                                </div>
+                                </a>
+                            </article>
+                        </li>
+                    % endfor
+                </ul>
+            </div>
+            <div class="text-center mb-3">
+                <a type="button" href="/courses?sort=popular" class="btn btn-icei-mitra-secondary-outline font-weight-bold shadow" style="width: 600px">Explore More</a>
+            </div>
+        </div>
+    </section>
+</section>
+

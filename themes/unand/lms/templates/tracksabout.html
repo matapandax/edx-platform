@@ -1,0 +1,49 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<div class="about-us-container">
+        <div class="about-us-quote-img-one-container" style="width: 100%;">
+            <img src="https://i.imgur.com/7yHymmq.png">
+        </div>
+        <div class="about-us-tentang-container">
+            <div class="about-us-tentang">
+                <h2>TENTANG KAMI</h2>
+                <p class="font-weight-bold" style="color:#000;">Didirikan pada tahun 1949 di kota budaya dan kota pendidikan Yogyakarta, Universitas Gadjah Mada merupakan perguruan tinggi terbesar di Indonesia dan terbaik untuk beberapa ranking. Sejak awal didirikan, UGM merupakan tempat belajar generasi muda yang datang dari berbagai daerah di Indonesia dengan budaya dan bahasa lokalnya masing-masing. Saat ini UGM memiliki 18 fakultas dan 2 sekolah yang mengelola 298 program studi dan juga memiliki 23 pusat studi untuk mendukung pengembangan keilmuan strategis bersifat multidisiplin bagi sekitar 47.000 mahasiswa aktif di UGM. </p>
+            </div>
+        </div>
+        <div class="about-us-quote-one">
+            <div class="about-us-quote-img-one-container">
+                <img src="https://i.imgur.com/HqeNGYK.png" alt="quote 1">
+            </div>
+            <div class="about-us-quote-p-one-container">
+                <p class="font-weight-bold" style="color:#000;">UGM selalu berkomitmen dan konsisten memegang teguh jati dirinya sebagai universitas nasional, universitas perjuangan, universitas Pancasila, universitas kerakyatan, dan universitas pusat kebudayaan. Nilai-nilai dan jati diri UGM tersebut menjadi nafas dari setiap gerak langkah UGM dalam mengemban Tri Dharma Perguruan Tinggi, dan tercermin dalam perilaku setiap lulusan UGM: beretika, bermoral, berintegritas dan memegang teguh budaya luhur Bangsa Indonesia.</p>
+            </div>
+        </div>
+        <div class="about-us-quote-two">
+            <div class="about-us-quote-p-two-container">
+                <!-- <p>ICE Institute diharapkan mampu
+                    berperan dalam peningkatan
+                    perluasan akses dan pemerataan
+                    kualitas pendidikan untuk
+                    mendorong Angka Partisipasi
+                    Pendidikan (APK) menjadi 40%. ICE
+                    Institute juga akan membantu
+                    pemenuhan kebutuhan lifelong
+                    learner melalui penyediaan sistem
+                    dan content pembelajaran bermutu
+                    yang dapat diakses kapanpun dan
+                    dimanapun.</p> -->
+            </div>
+            <div class="about-us-quote-img-two-container">
+                <img src="https://i.imgur.com/s2QWI96.png" alt="quote 2">
+            </div>
+        </div>
+    </div>
+</div>

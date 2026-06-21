@@ -1,0 +1,107 @@
+<%
+grouped_partners = [partners[i:i+4] for i in range(0, len(partners), 4)]
+%>
+
+
+<div class="p-3 d-md-block d-sm-none" id="list">
+	<div class="text-center">
+		<p class="font-weight-bold text-center py-4" style="font-size: 1.5rem;">We collaborate with <span class="base-text">30+ leading institutions</span> </p>
+		<div>
+			<div id="carouselPartners" class="carousel slide" data-ride="carousel">
+				<!-- <ol class="carousel-indicators">
+					% for index in range(len(grouped_partners)):
+						<li data-target="#carouselPartners" data-slide-to="${index+1}" class="${'' if index else 'active'}"></li>
+					% endfor				
+				</ol> -->
+
+				<!--carousel start-->
+				<div class="carousel-inner">
+					% for index, group in enumerate(grouped_partners):
+					<div class="carousel-item ${'' if index else 'active'}">
+						<div class="container">
+							<div class="row mb-3" style="display: flex; justify-content:center;">
+								% for partner in group:
+									<%
+									partner_logo = ('/media' + partner.logo.path.split('/media')[1]) if partner.logo else ''
+									%>
+									<div class="img-container2 col-md-3 col-sm-12">
+										<div class="inner-box p-2" style=" border-top-left-radius: 2rem!important; border-top-right-radius: 2rem!important;">
+											<a target="_blank"  href="/partner/${partner.name}/courses">
+												<div class="image2 mb-2"style="height: 15em;background: url(${partner_logo}) center center;background-repeat: no-repeat; background-size: contain !important; background-position: center center;">
+												</div>
+												<div class="overlay2"><p class="title">${partner.label}</p></div>
+											</a>
+											
+										</div>
+									</div>
+								% endfor
+							</div>
+						</div>
+					</div>
+					% endfor
+				</div>
+				<!--carousel end-->
+
+				<a class="carousel-control-prev" href="#carouselPartners" role="button" data-slide="prev">
+					<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+					<span class="sr-only">Previous</span>
+				</a>
+				<a class="carousel-control-next" href="#carouselPartners" role="button" data-slide="next">
+					<span class="carousel-control-next-icon" aria-hidden="true"></span>
+					<span class="sr-only">Next</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+    .img-container2 {
+      position: relative;
+      height: 270px;
+      width: 250px;
+    }
+    
+    .image2 {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    
+    .overlay2 {
+      position: absolute; 
+      bottom: 0; 
+      background: rgb(0, 0, 0);
+      background: rgba(0, 0, 0, 0.9); /* Black see-through */
+      color: #f1f1f1; 
+      height: 270px;
+      width: 270px;
+      transition: .5s ease;
+      opacity:0;
+      color: white;
+      font-size: 20px;
+      text-align: center;
+	  top:50%;
+	  left: 50%;
+	  padding:0;
+	  transform: translateX(-50%) translateY(-50%);
+    }
+	.title {
+	  position: absolute; 
+      text-align: center;
+	  top:50%;
+	  left: 50%;
+	  margin: 0;
+	  padding: 0;
+	  transform: translateX(-50%) translateY(-50%);
+	  width: 100%;
+    }
+    
+    .img-container2:hover .overlay2 {
+      opacity: 0.7;
+    }
+
+	.img-container2:hover .image2 {
+      opacity: 0.3;
+    }
+</style>

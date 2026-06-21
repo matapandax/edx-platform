@@ -1,0 +1,194 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+ <main id="main" aria-label="Content" tabindex="-1">
+<div class="hidden-xs filler"></div>
+    <section class="home">
+<div class="cover" style="position: relative;background: url(https://i.imgur.com/G0P0yAJ.jpg);background-size: cover;background-position-y: 19em; background-position-x: 9em;padding-bottom:2em; position:relative;">
+        <div class="track-container container-cover" style="padding-top:3%;">
+<div class="">
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb" style="background-color: transparent;!important; margin-bottom: 0;">
+    <li class="breadcrumb-item"><a href="../../">Home</a></li>
+    <li class="breadcrumb-item"><a href="../all">Tracks</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Web Programming</li>
+  </ol>
+</nav>
+</div>
+                <!-- <h1 class="header-title" style="text-align:center;">Web Development</h1>
+        <div class="header-description">
+        <p style="font-size:1.2em; text-align:center;">Navigate through the world of Web Development</p>
+
+        <p style="font-size:1.2em; text-align:center;">Every business nowadays needs a website to communicate to customers. Web Developers are at the forefront at turning your ideas into a winning product.</p>
+        </div> -->
+        </div>
+</div>	
+
+<div class="track-banner h-auto">
+    <div style="background:#009FD9;" class="banner p-5 h-100">
+        <div class="track-container banner-container h-100">
+            <div class="col-12 p-2">
+                <h1 class="text-white text-uppercase">Paket E: Profesi E Web Programming</h1>
+            </div>
+            <!-- <div class="row text-center p-2">
+                <div class="banner-info col-4">
+                    <div class="number"><h3>4</h3></div>
+                    <div class="description"><h3>Required Courses</h3></div>
+                </div>
+                <div class="banner-info col-4">
+                    <div class="number"><h3>8 - 16</h3></div>
+                    <div class="description"><h3>Hours Per Course</h3></div>
+                </div>
+                <div class="banner-info col-4">
+                    <div class="number"><h3>11</h3></div>
+                    <div class="description"><h3>Skills to Learn</h3></div>
+                </div>
+            </div> -->
+        </div>
+    </div>
+</div>
+
+<div class="courses-list-container">
+    <section class="courses-container">
+        <section class="highlighted-courses">
+            <section class="courses">
+              <ul class="courses-listing">
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:PKBNx+CS007+2022_2" role="region" aria-label="Character Building" style="border-bottom:3px solid #A7B858">
+                    <a href="https://pkbn.icei.ac.id/courses/course-v1:PKBNx+CS007+2022_2/about">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://pkbn.icei.ac.id/asset-v1:PKBNx+CS007+2022_2+type@asset+block@WhatsApp_Image_2022-08-30_at_13.21.28.jpeg" alt="Character Building - CS007" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">PKBNx</span>
+                          <span class="course-code">CS007</span>
+                          <span class="course-title">Character Building</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>PKBNx</li>
+                          <li>CS007</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                  <article class="course" id="course-v1:PKBNx+CS008+2022_2" role="region" aria-label="Pendidikan Kewarganegaraan" style="border-bottom:3px solid #A7B858">
+                    <a href="https://pkbn.icei.ac.id/courses/course-v1:PKBNx+CS008+2022_2">
+                      <header class="course-image">
+                        <div class="cover-image">
+                          <img src="https://pkbn.icei.ac.id/asset-v1:PKBNx+CS008+2022_2+type@asset+block@WhatsApp_Image_2022-08-30_at_13.21.29.jpeg" alt="Pendidikan Kewarganegaraan - CS008" />
+                          <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                        </div>
+                      </header>
+                      <div class="course-info" aria-hidden="true">
+                        <h2 class="course-name">
+                          <span class="course-organization">PKBNx</span>
+                          <span class="course-code">CS008</span>
+                          <span class="course-title">Pendidikan Kewarganegaraan</span>
+                        </h2>
+                        <span class="course-code" style="color:black">Self-Paced</span>
+                      </div>
+                      <div class="sr">
+                        <ul>
+                          <li>PKBNx</li>
+                          <li>CS008</li>
+                          <li>Self-Paced</li>
+                        </ul>
+                      </div>
+                    </a>
+                  </article>
+                </li>
+                <li class="courses-listing-item">
+                    <article class="course" id="course-v1:PKBNx+CS0104+2022_2" role="region" aria-label="Web Programming" style="border-bottom:3px solid #A7B858">
+                      <a href="https://pkbn.icei.ac.id/courses/course-v1:PKBNx+CS0104+2022_2">
+                        <header class="course-image">
+                          <div class="cover-image">
+                            <img src="https://pkbn.icei.ac.id/asset-v1:PKBNx+CS0104+2022_2+type@asset+block@WhatsApp_Image_2022-08-30_at_13.21.37.jpeg" alt="Web Programming - CS0104" />
+                            <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                          </div>
+                        </header>
+                        <div class="course-info" aria-hidden="true">
+                          <h2 class="course-name">
+                            <span class="course-organization">PKBNx</span>
+                            <span class="course-code">CS0104</span>
+                            <span class="course-title">Web Programming</span>
+                          </h2>
+                          <span class="course-code" style="color:black">Self-Paced</span>
+                        </div>
+                        <div class="sr">
+                          <ul>
+                            <li>PKBNx</li>
+                            <li>CS0104</li>
+                            <li>Self-Paced</li>
+                          </ul>
+                        </div>
+                      </a>
+                    </article>
+                  </li>
+                <li class="courses-listing-item">
+                    <article class="course" id="course-v1:PKBNx+CS003+2022_2" role="region" aria-label="Bahasa Inggris" style="border-bottom:3px solid #A7B858">
+                      <a href="https://pkbn.icei.ac.id/courses/course-v1:PKBNx+CS003+2022_2">
+                        <header class="course-image">
+                          <div class="cover-image">
+                            <img src="https://pkbn.icei.ac.id/asset-v1:PKBNx+CS003+2022_2+type@asset+block@WhatsApp_Image_2022-08-30_at_13.21.18.jpeg" alt="Bahasa Inggris - CS003" />
+                            <div class="learn-more" aria-hidden="true">${_("LEARN MORE")}</div>
+                          </div>
+                        </header>
+                        <div class="course-info" aria-hidden="true">
+                          <h2 class="course-name">
+                            <span class="course-organization">PKBNx</span>
+                            <span class="course-code">CS003</span>
+                            <span class="course-title">Bahasa Inggris</span>
+                          </h2>
+                          <span class="course-code" style="color:black">Self-Paced</span>
+                        </div>
+                        <div class="sr">
+                          <ul>
+                            <li>PKBNx</li>
+                            <li>CS003</li>
+                            <li>Self-Paced</li>
+                          </ul>
+                        </div>
+                      </a>
+                    </article>
+                  </li>
+              </ul>
+            </section>
+        </section>
+      </section>
+</div>
+    </section>
+</main>
+
+<%block name="js_extra">
+   <script type="text/javascript">
+      $(window).load(function() {
+         if(getParameterByName('next')) {
+              $('#login').trigger("click");
+         }
+      })
+   </script>
+</%block>
+
+% if show_signup_immediately is not UNDEFINED:
+  ## NOTE: This won't work in production, because anonymous views are cached, so it will
+  ## show either with or without this extra js for 3 minutes at a time.
+<script type="text/javascript">
+  $(window).load(function() {$('#signup_action').trigger("click");});
+</script>
+% endif

@@ -1,0 +1,85 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<main id="main" aria-label="Content" tabindex="-1">
+    <div class="hidden-xs filler"></div>
+        <section class="home">
+    <div class="cover" style="position: relative;background: url(https://i.imgur.com/G0P0yAJ.jpg);background-size: cover;background-position-y: 19em; background-position-x: 9em;padding-bottom:2em;">
+            <div class="track-container container-cover" style="padding-top:3%;">
+    <div class="">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background-color: transparent !important; margin-bottom: 0;">
+        <li class="breadcrumb-item"><a href="https://gamedev.icei.ac.id/">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Educational Game Development</li>
+      </ol>
+    </nav>
+    </div>
+                    <h1 class="header-title" style="text-align:center;">Educational Game Development</h1>
+    
+            <div class="header-description">
+            <p style="font-size:1.2em; text-align:center;">Stream ini ditujukan secara khusus untuk  pengembangan talenta pengembang game dalam dunia pendidikan untuk mengakselerasi inovasi aktivitas pembelajaran dalam berbagai bidang ilmu di berbagai tingkatan</p>
+    
+        <p style="font-size:1.2em; text-align:center;">Stream ini terdiri dari dari tiga mata kuliah utama, masing-masing berbobot 3 sks, diantaranya: Introduction to Ren’py Game Programming, Gamification for Teaching Materials, Advanced Ren’py for Educational game</p>
+            </div>
+            </div>
+    </div>
+    <div class="track-banner h-auto">
+        <div style="background:#ac4942;" class="banner p-5 h-100">
+        <div class="track-container banner-container h-100">
+            <div class="col-12 p-2">
+                <h1 class="text-white text-uppercase">Program Micro-credential Development Game:</h1>
+                <h1 class="text-white text-uppercase">Educational Game Development</h1>
+            </div>
+            <div class="row text-center p-2">
+                <div class="banner-info col-4">
+                <div class="number"><h3>Pelaksanaan</h3></div>
+                <div class="description"><h3>15 Februari 2021 - 1 juli 2022</h3></div>
+            </div>
+            <div class="banner-info col-4">
+              <div class="number"><h3>Besaran sks</h3></div>
+            <div class="description"><h3>20 sks</h3></div> 
+            </div>
+            <div class="banner-info col-4">
+              <div class="number"><h3>Tipe Pelaksanaan</h3></div>
+              <div class="description"><h3>Online</h3></div>
+            </div>
+    
+            </div>
+        </div>
+        </div>
+    </div>
+    
+    
+    <div style="padding: 40px 0;" class="courses-list-container">
+        <%include file="courses_list1.html" />	
+    </div>
+    <div class="courses-list-container">
+      <%include file="partners.html" />
+    </div>
+        </section>
+    </main>
+
+<%block name="js_extra">
+   <script type="text/javascript">
+      $(window).load(function() {
+         if(getParameterByName('next')) {
+              $('#login').trigger("click");
+         }
+      })
+   </script>
+</%block>
+
+% if show_signup_immediately is not UNDEFINED:
+  ## NOTE: This won't work in production, because anonymous views are cached, so it will
+  ## show either with or without this extra js for 3 minutes at a time.
+<script type="text/javascript">
+  $(window).load(function() {$('#signup_action').trigger("click");});
+</script>
+% endif

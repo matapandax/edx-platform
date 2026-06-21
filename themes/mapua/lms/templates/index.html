@@ -1,0 +1,130 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<main id="main" aria-label="Content" tabindex="2">
+    <section class="home">
+      <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+  	    <!-- <ol class="carousel-indicators">
+    		<li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+    		<li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+			<li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+			<li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+  	    </ol> -->
+  	    <div class="carousel-inner">
+			% if not banners:
+				<div class="carousel-item active">
+					<div style="background:#fbfbe3 url('https://i.ibb.co/7KwvPH6/new-banner-01.png'); background-size:contain; height: 560px;background-repeat: no-repeat;background-position: right;" class="slider-size">
+						<div class="banner_badge" style="margin-left: 165px;"></div>
+						<div class="caption col-8 float-left" id="customBanner" style="display: flex; justify-content: end; flex-direction: column; height: 400px;padding:0 265px;">
+							<h2 class="car-head" style="padding: 0 20px;border-radius: 20px; color:#000; font-size: 48px;">Start learning from</h2>
+							<h2 class="card-subheader" style="padding: 0 20px;font-size: 64px; color: #850000;">World's best universities</h2>
+							<div class="nudge-4" style="padding: 0 20px;">
+							<a type="button" href="/register" class="btn btn-icei-mitra-secondary-dark car-button font-weight-bold border-dark text-white">Join for free</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item">
+					<div style="background:#fbfbe3 url('/static/comprehensive/images/banner01.jpg'); background-size:contain; height: 560px;background-repeat: no-repeat;" class="slider-size">
+						<div class="banner_badge"></div>
+						<div class="caption col-5 float-right" style="display: flex; justify-content: center; flex-direction: column; height: 400px;">
+							<h2 class="car-head base-text" style="background: #ffffff90;padding: 20px;border-radius: 20px; color:#EE1C25">SELAMAT DATANG DI<br>
+							INDONESIA CYBER EDUCATION INSTITUTE</h2>
+							<div class="nudge-4">
+							<a type="button" href="https://info.icei.ac.id/" class="btn btn-light car-button base-text font-weight-bold border-dark" style="">Baca Lebih Lanjut</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item">
+					<div style="background:url('/static/comprehensive/images/banner02.jpg'); background-size:contain; height: 560px;background-repeat: no-repeat;" class="slider-size">
+						<div class="banner_badge"></div>
+						<div class="caption col-5 float-right" style="display: flex; justify-content: center; flex-direction: column; height: 400px;">
+							<h2 class="car-head base-text" style="background: #ffffff90;padding: 20px;border-radius: 20px; color:#EE1C25;">MERDEKA BELAJAR UNTUK SEMUA</h2>
+							<div class="nudge-4 d-none">
+								<a type="button" href="/tracks/data-science" class="btn btn-secondary car-button border-secondary" style="color:white;">Learn More</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item">
+					<div style="background:url('/static/comprehensive/images/infographicsertifikat.png'); background-size:contain; height: 560px;background-repeat: no-repeat; background-position: center;" class="slider-size">
+						<div class="caption col-5" style="display: flex; justify-content: center; flex-direction: column; height: 400px;">
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item">
+					<a href="https://gamedev.icei.ac.id/">
+						<div style="background:url('/static/comprehensive/images/mcgd.png'); background-size:contain; height: 560px;background-repeat: no-repeat;" class="slider-size">
+						</div>
+					</a>
+				</div>
+				<div class="carousel-item">
+					<a href="https://pkbn.icei.ac.id/">
+						<div style="background:url('/static/pkbn/images/banner1.png'); background-size:contain; height: 560px;background-repeat: no-repeat; background-position: center;" class="slider-size">
+						</div>
+					</a>
+				</div>
+			% else:
+				% for index, banner in enumerate(banners):
+					<div class="carousel-item ${'' if index else 'active'}">
+						<a href="/banners/${banner.id}" target="_blank">
+							<img src="${'/media' + banner.image.path.split('/media')[1]}" class="d-block w-100" alt="${banner.alt}" style="height: 850px; max-height: 850px;">
+						</a>
+					</div>
+				% endfor
+			% endif
+			<a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="sr-only">Previous</span>
+			</a>
+			<a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="sr-only">Next</span>
+			</a>
+		</div>
+	</div>
+      <%include file="partners.html"/>
+	  <%include file="top_categories.html"/>
+      <%include file="courses_flash_sale.html"/>
+      <%include file="courses_most_popular.html"/>
+      <%include file="courses_free.html"/>
+      <%include file="courses_new.html"/>
+	  <%include file="categories_list.html"/>
+      <%include file="top_testimonials.html"/>
+    </section>
+</main>
+
+
+% if show_homepage_promo_video:
+  <section id="video-modal" class="modal home-page-video-modal video-modal">
+    <div class="inner-wrapper">
+      <iframe title="YouTube Video" width="640" height="360" src="//www.youtube.com/embed/${homepage_promo_video_youtube_id}?showinfo=0" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </section>
+% endif
+
+<%block name="js_extra">
+   <script type="text/javascript">
+      $(window).load(function() {
+         if(getParameterByName('next')) {
+              $('#login').trigger("click");
+         }
+      })
+   </script>
+</%block>
+
+% if show_signup_immediately is not UNDEFINED:
+  ## NOTE: This won't work in production, because anonymous views are cached, so it will
+  ## show either with or without this extra js for 3 minutes at a time.
+<script type="text/javascript">
+  $(window).load(function() {$('#signup_action').trigger("click");});
+</script>
+% endif

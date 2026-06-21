@@ -1,0 +1,109 @@
+<%
+    import math
+%>
+<section class="courses-container">
+    <section class="courses" style="padding: 0px !important">
+        <div class="bg-white p-2" style="width: 100%; display: block; overflow: hidden; position:relative;">
+            <div class="row">
+                <ul style="padding-top:1%;display:flex;flex-wrap:wrap;justify-content: space-between;" class="courses-listing">
+                    <li class="courses-listing-item">
+                        <article class="course" role="region" style="border-bottom:3px solid tomato">
+
+                            <a href="courses/course-v1:PRADITAx+PRINTx.001+2022.2/about#">
+                            <header class="course-image">
+                                <div class="cover-image">
+                                <img src="/asset-v1:PRADITAx+PRINTx.001+2022.2+type@asset+block@22.png" alt="" />
+                                <div class="learn-more" aria-hidden="true"></div>
+                                </div>
+                            </header>
+                            <div class="course-info" aria-hidden="true">
+                                <h2 class="course-name">
+                                    <span class="course-organization">Praditax</span>
+                                    <span class="course-featured-title">Sistem dan teknologi Informasi</span>
+                                    <span class="course-price">IDR 55,000</span>
+                                    <div class="flex align-items-center" style="padding: 0 15px; font-size: 12px; font-weight: 300;">
+                                        <div class="svg-ratings mr-1" data-rating="${popular_course.filter(course__id=course.id).first().get('eave') if popular_course.filter(course__id=course.id) else 0}"></div> 
+                                        <span> | 
+                                            ${top_course.get(course__id=course.id).get('ecount') if top_course.filter(course__id=course.id) else 0} Peserta</span>
+                                    </div>
+                                </h2>
+                                <div class="course-date" aria-hidden="true">Self-Paced</div>
+                            </div>
+                            </a>
+                        </article>
+                    </li>
+                    <li class="courses-listing-item">
+                        <article class="course" role="region" style="border-bottom:3px solid tomato">
+
+                            <a href="courses/course-v1:PRADITAx+PRINTx.001+2022.2/about#">
+                            <header class="course-image">
+                                <div class="cover-image">
+                                <img src="/asset-v1:PRADITAx+PRINTx.001+2022.2+type@asset+block@22.png" alt="" />
+                                <div class="learn-more" aria-hidden="true"></div>
+                                </div>
+                            </header>
+                            <div class="course-info" aria-hidden="true">
+                                <h2 class="course-name">
+                                <span class="course-organization">Praditax</span>
+                                <span class="course-featured-title">Sistem dan teknologi Informasi</span>
+                                <span class="course-price">IDR 55,000</span>
+                                <span style="padding: 0 15px; font-size: 12px; font-weight: 300;"><img src="https://i.ibb.co/dc0vLMV/stars.png" alt="stars" border="0"> | 100 Peserta</span>
+                                </h2>
+                                <div class="course-date" aria-hidden="true">Self-Paced</div>
+                            </div>
+                            </a>
+                        </article>
+                    </li>
+                    <li class="courses-listing-item">
+                        <article class="course" role="region" style="border-bottom:3px solid tomato">
+
+                            <a href="courses/course-v1:PRADITAx+PRINTx.001+2022.2/about#">
+                            <header class="course-image">
+                                <div class="cover-image">
+                                <img src="/asset-v1:PRADITAx+PRINTx.001+2022.2+type@asset+block@22.png" alt="" />
+                                <div class="learn-more" aria-hidden="true"></div>
+                                </div>
+                            </header>
+                            <div class="course-info" aria-hidden="true">
+                                <h2 class="course-name">
+                                <span class="course-organization">Praditax</span>
+                                <span class="course-featured-title">Sistem dan teknologi Informasi</span>
+                                <span class="course-price">IDR 55,000</span>
+                                <span style="padding: 0 15px; font-size: 12px; font-weight: 300;"><img src="https://i.ibb.co/dc0vLMV/stars.png" alt="stars" border="0"> | 100 Peserta</span>
+                                </h2>
+                                <div class="course-date" aria-hidden="true">Self-Paced</div>
+                            </div>
+                            </a>
+                        </article>
+                    </li>
+                    <li class="courses-listing-item">
+                        <article class="course" role="region" style="border-bottom:3px solid tomato">
+
+                            <a href="courses/course-v1:PRADITAx+PRINTx.001+2022.2/about#">
+                            <header class="course-image">
+                                <div class="cover-image">
+                                <img src="/asset-v1:PRADITAx+PRINTx.001+2022.2+type@asset+block@22.png" alt="" />
+                                <div class="learn-more" aria-hidden="true"></div>
+                                </div>
+                            </header>
+                            <div class="course-info" aria-hidden="true">
+                                <h2 class="course-name">
+                                <span class="course-organization">Praditax</span>
+                                <span class="course-featured-title">Sistem dan teknologi Informasi</span>
+                                <span class="course-price">IDR 55,000</span>
+                                <span style="padding: 0 15px; font-size: 12px; font-weight: 300;"><img src="https://i.ibb.co/dc0vLMV/stars.png" alt="stars" border="0"> | 100 Peserta</span>
+                                </h2>
+                                <div class="course-date" aria-hidden="true">Self-Paced</div>
+                            </div>
+                            </a>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+            <div class="text-center mb-3">
+                <a type="button" href="/courses" class="btn btn-icei-mitra-secondary-outline font-weight-bold shadow">Explore More</a>
+            </div>
+        </div>
+    </section>
+</section>
+

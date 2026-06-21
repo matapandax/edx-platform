@@ -1,0 +1,38 @@
+<%page expression_filter="h"/>
+<%inherit file="main.html" />
+<%namespace name='static' file='static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from django.urls import reverse
+
+from openedx.core.djangolib.markup import HTML, Text
+%>
+
+<div class="about-us-container">
+        <div class="about-us-quote-img-one-container" style="width: 100%;">
+            <img src="https://i.imgur.com/7yHymmq.png">
+        </div>
+        <div class="about-us-tentang-container">
+            <div class="about-us-tentang">
+                <h2>TENTANG KAMI</h2>
+                <p class="font-weight-bold" style="color:#000;">Universitas Pelita Harapan adalah salah satu universitas swasta terkemuka dan terakreditasi yang didirikan pada tahun 1994. UPH berkomitmen untuk menyelenggarakan pendidikan yang holistis, unggul dan transformasional untuk dapat menghasilkan pemimpin masa depan yang takut akan Tuhan, kompeten dan professional di bidangnya.</p>
+            </div>
+        </div>
+        <div class="about-us-quote-one">
+            <div class="about-us-quote-img-one-container">
+                <img src="https://i.imgur.com/HqeNGYK.png" alt="quote 1">
+            </div>
+            <div class="about-us-quote-p-one-container">
+                <p class="font-weight-bold" style="color:#000;">Saat ini UPH memiliki kampus yang tersebar di sejumlah kota di Indonesia seperti Tangerang, Jakarta, Surabaya dan Medan. Melayani lebih dari 16.000 mahasiswa dari seluruh Indonesia, UPH menyediakan lebih dari 45 program studi termasuk program studi pendidikan jarak jauh. Sebagai salah satu pionir dalam pengembangan sistem Pendidikan Jarak Jauh, UPH mendapat rekognisi internasional sebagai Asia Global Innovator 2019 atas keberhasilannya dalam mengimplementasikan sistem pembelajaran berbasis daring dari aspek infrastruktur, pengembangan materi ajar, perancangan dan penyampaian authentic assessment.</p>
+            </div>
+        </div>
+        <div class="about-us-quote-two">
+            <div class="about-us-quote-p-two-container">
+                <p>Situs resmi Universitas Pelita Harapan : www.uph.edu</p>
+            </div>
+            <div class="about-us-quote-img-two-container">
+                <img src="https://i.imgur.com/s2QWI96.png" alt="quote 2">
+            </div>
+        </div>
+    </div>
+</div>

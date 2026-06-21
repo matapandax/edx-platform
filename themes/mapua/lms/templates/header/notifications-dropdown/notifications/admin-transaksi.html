@@ -1,0 +1,33 @@
+<%page args="notifications" expression_filter="h"/>
+% if notifications.filter(message__icontains='transaction'):
+    % for notification in notifications.filter(message__icontains='transaction').order_by('-created')[:3]:
+        % if getattr(user, 'is_icei_admin', False):
+        <div class="d-flex align-items-center justify-content-between"  style="background-color: ${'#eee' if notification.has_read_admin else '#fff'}">
+        % elif getattr(user, 'is_lecturer', False) or getattr(user, 'is_partner_admin', False):
+        <div class="d-flex align-items-center justify-content-between"  style="background-color: ${'#eee' if notification.has_read_mitra else '#fff'}">
+        % else:
+        <div class="d-flex align-items-center justify-content-between"  style="background-color: ${'#eee' if notification.is_read else '#fff'}">
+        % endif
+            <div class="pr-4">
+                <div class="flex align-items-baseline">
+                    <img src="/static/comprehensive/images/dot-primary.svg" alt="" class="mr-2" />
+                    <div class="flex flex-column">${'#eee' if notification.has_read else '#fff'}
+                        <span class="font-weight-bold">${notification.message}
+                        </span>
+                        % if notification.user != request.user:
+                            <span>${notification.user.email}</span>
+                        % endif
+                        <small>${notification.created.strftime('%d %b, %y %H:%M')}</small>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <img src="/static/comprehensive/images/profile-empty.png" alt="" />
+            </div>
+        </div>
+    % endfor
+% else:
+<div class="d-flex align-items-center">
+    No notification
+</div>
+% endif
