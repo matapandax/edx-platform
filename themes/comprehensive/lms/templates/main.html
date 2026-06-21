@@ -31,15 +31,45 @@ from common.djangoapps.pipeline_mako import render_require_js_path_overrides
 <!--[if lte IE 9]><html class="ie ie9 lte9" lang="${LANGUAGE_CODE}"><![endif]-->
 <!--[if !IE]><!--><html lang="${LANGUAGE_CODE}"><!--<![endif]-->
 <head dir="${static.dir_rtl()}">
+    <script>
+      (function(w, i, g) {
+        w[g] = w[g] || [];
+        if (typeof w[g].push == 'function') {
+          w[g].push(i);
+        }
+      })(window, 'G-48R279GRJX', 'google_tags_first_party');
+    </script>
+    <script async src="/0yli/"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('set', 'developer_id.dYzg1YT', true);
+      gtag('config', 'G-48R279GRJX');
+    </script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="facebook-domain-verification" content="gzorf4e2umcyhmd12bv9fumwdi3o9q" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@ICEIndonesia" />
-    <meta name="twitter:description" content="View the course on ICE" />
+    <title>ICE Institute - Online Learning Platform Indonesia</title>
+    <meta name="description" content="ICE Institute adalah platform pembelajaran online yang menyediakan berbagai kursus dari universitas terbaik di Indonesia untuk meningkatkan keterampilan dan pengetahuan Anda secara fleksibel dan berkualitas.">
+    <meta name="keywords" content="ICE Institute, online learning Indonesia, kursus online, e-learning, MOOC Indonesia, universitas online, pembelajaran digital, platform belajar online">
+    <meta name="author" content="ICE Institute">
+    <meta name="robots" content="index, follow">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ICE Institute - Online Learning Platform Indonesia">
+    <meta name="twitter:description" content="Akses kursus online dari berbagai universitas terbaik di Indonesia melalui ICE Institute.">
+    <meta name="twitter:image" content="https://icei.ac.id/static/comprehensive/images/ICE_Institute_logo.0efdedb304d8.png">
+    <meta property="og:title" content="ICE Institute - Online Learning Platform Indonesia">
+    <meta property="og:description" content="Belajar fleksibel dari berbagai universitas terbaik Indonesia melalui platform ICE Institute. Akses ratusan kursus online berkualitas.">
+    <meta property="og:image" content="https://icei.ac.id/static/comprehensive/images/ICE_Institute_logo.0efdedb304d8.png">
+    <meta property="og:url" content="https://icei.ac.id">
+    <meta property="og:type" content="website">
     <link rel="stylesheet" type="text/css" href="https://rsms.me/inter/inter.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.6.8/sweetalert2.min.css" integrity="sha512-NvuRGlPf6cHpxQqBGnPe7fPoACpyrjhlSNeXVUY7BZAj1nNhuNpRBq3osC4yr2vswUEuHq2HtCsY2vfLNCndYA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 ## Define a couple of helper functions to make life easier when
 ## embedding theme conditionals into templates. All inheriting
 ## templates have access to these functions, and we can import these
